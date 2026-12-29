@@ -27,7 +27,7 @@ const $=s=>document.querySelector(s),app=$('#app'),E=s=>String(s).replace(/[&<>"
 const RK='23456789TJQKA',SU='♣♦♥♠',CAT=['High card','One pair','Two pair','Three of a kind','Straight','Flush','Full house','Four of a kind','Straight flush'];
 const cd=c=>{let s=c/13|0,r=RK[c%13];return `<span class="cd${s==1||s==2?' r':''}">${r=='T'?10:r}${SU[s]}</span>`},bk='<span class="cd bk">♠♠</span>';
 const RND=a=>a[Math.random()*a.length|0];
-const RULES=`<details><summary>Hand rankings (best to worst)</summary>Straight flush · Four of a kind · Full house · Flush · Straight · Three of a kind · Two pair · One pair · High card.<br>Everyone gets 2 private cards; 5 shared cards come out in 3 steps (flop, turn, river). Your best 5 of 7 cards wins.</details>`;
+let rk=0;const rules=()=>`<details${rk?' open':''} ontoggle="rk=this.open"><summary>Hand rankings (best to worst)</summary>Straight flush · Four of a kind · Full house · Flush · Straight · Three of a kind · Two pair · One pair · High card.<br>Everyone gets 2 private cards; 5 shared cards come out in 3 steps (flop, turn, river). Your best 5 of 7 cards wins.</details>`;
 let room=null,peer=null,conn=null,conns=[],hostCode='',joinCode='',link=false,wt=0,mode='phone',S=null,Hh=null,joined=false,myName='',adv=null,usedTk=-1,voice=false,T;
 let id=Math.random().toString(36).slice(2,10);try{id=sessionStorage.pid||(sessionStorage.pid=id)}catch(e){}
 // ---------- poker engine ----------
@@ -103,28 +103,29 @@ function finish(sd){G.ph='show';G.cur=-1;G.tk++;let al=G.pl.filter(p=>!p.folded)
 async function host(){mode='tv';document.body.classList.add('tv');S=snap();tv();mkPeer();
  setInterval(()=>{pub();room.emit('hands',H)},3000);
  room.on('join',m=>{let d=m.data||{},i=String(d.id||'').slice(0,12),n=String(d.name||'Player').slice(0,14);if(!i)return;let p=G.pl.find(x=>x.id==i);
-  if(p)p.name=n;else if(G.pl.length<8){G.pl.push({id:i,name:n,chips:1000,lives:3,bet:0,tot:0,folded:true,allin:false,acted:true,wait:G.ph=='play'});sayT(`${n} joins the table. Welcome, fresh chips!`)}pub()});
+  if(p)p.name=n;else if(G.pl.length<8){G.pl.push({id:i,name:n,chips:1000,lives:3,bet:0,tot:0,folded:true,allin:false,acted:true,wait:G.ph=='play'});sayT(`${n} joins the table. Welcome, fresh chips!`)}pub();room.emit('hands',H)});
  room.on('act',m=>{let d=m.data||{},p=G.pl[G.cur];if(G.ph!='play'||!p||p.id!=d.id||!'fcr'.includes(d.t))return;act(G.cur,d.t,d.x)});
  room.on('life',m=>{let p=G.pl.find(x=>x.id==(m.data||{}).id);if(p&&G.ph=='play'&&G.game>3&&p.lives>0&&p.lt!=G.tk){p.lt=G.tk;p.lives--;pub()}})}
-function tv(){let g=S,h=`<div class="tvh"><b>♠ Party Poker</b><span>Game ${g.game||'–'}${g.game&&g.game<=3?' · TRIAL, coach on':''}</span><button class="sec" onclick="vt()">${voice?'🔊':'🔇'} Dealer voice</button></div><div class="say">🎙️ ${E(g.msg)}</div>`;
+function tv(){let g=S,h=`<div class="tvh"><b>♠ Party Poker</b><span>Room <b>${hostCode||'…'}</b> · Game ${g.game||'–'}${g.game&&g.game<=3?' · TRIAL, coach on':''}</span><button class="sec" onclick="vt()">${voice?'🔊':'🔇'} Dealer voice</button></div><div class="say">🎙️ ${E(g.msg)}</div>`;
  if(g.ph=='lobby')h+=`<div class="join">Open this link on your phone:<br><b>${E(location.href.split('#')[0])}</b><br>Room code: <b style="font-size:2em;letter-spacing:.2em">${hostCode||'…'}</b></div>`;
  h+=`<div class="tbl">Pot <b>${g.pot}</b> &nbsp; ${g.board.map(cd).join('')}</div><div class="seats">`+g.pl.map((p,i)=>{let r=g.rev&&g.rev[p.id],c=r?r.c.map(cd).join('')+` <small>${r.h}</small>`:g.ph=='play'&&!p.folded&&!p.wait?bk+bk:'';
   return `<div class="seat${g.cur==i&&g.ph=='play'?' turn':''}${g.ph!='lobby'&&p.folded&&!r?' out':''}"><b>${i==g.dealer?'Ⓓ ':''}${E(p.name)}</b><br>💰 ${p.chips}${p.bet?' · bet '+p.bet:''}${p.allin?' · ALL-IN':''}<br>${c}</div>`}).join('')+'</div>';
  if(g.ph!='play')h+=`<div class="row" style="margin-top:12px"><button onclick="startHand()">${g.ph=='lobby'?'Deal the first hand':'Next hand now'}</button></div>`;
- app.innerHTML=h+RULES}
+ app.innerHTML=h+rules()}
 function vt(){voice=!voice;if(voice)sayT(G.msg);tv()}
 // ---------- phone ----------
 const go=(t,x)=>room.emit('act',{id,t,x}),sendJoin=()=>room.emit('join',{id,name:myName});
 function life(){usedTk=S.tk;room.emit('life',{id});ph()}
-function joinGo(){let c=$('#cd').value.trim().toUpperCase();if(c.length!=4)return;myName=($('#nm').value.trim()||'Player').slice(0,14);joined=true;connect(c);ph()}
+function joinGo(){let c=$('#cd').value.trim().toUpperCase();if(c.length!=4)return;myName=($('#nm').value.trim()||'Player').slice(0,14);joined=true;try{sessionStorage.pj=JSON.stringify([myName,c])}catch(e){}connect(c);ph()}
+function leave(){joined=false;S=null;Hh=null;try{delete sessionStorage.pj}catch(e){}ph()}
 function ph(){if(mode!='phone')return;
  if(!room){app.innerHTML='<h2>♠ Party Poker</h2><p>Connecting… this game needs live access on claude.ai. If this stays here, open the link while signed in.</p>';return}
- if(!joined){if(!$('#nm'))app.innerHTML=`<h2>♠ Party Poker</h2><p>New to poker? No problem. The coach teaches you as you play.</p><input id="nm" maxlength="14" placeholder="Your name"><input id="cd" maxlength="4" placeholder="Room code shown on the TV" value="${/^#[A-Za-z]{4}$/.test(location.hash)?location.hash.slice(1).toUpperCase():''}" style="margin-top:8px;text-transform:uppercase"><div class="row"><button onclick="joinGo()">Join the table</button></div><div class="row"><button class="sec" onclick="host()">📺 Use this screen as the TV table</button></div>${RULES}`;return}
- let p=S&&S.pl.find(x=>x.id==id);if(!p){app.innerHTML='<h3>Joining the table…</h3><small>If this stays here, check the room code and that the TV screen is open.</small>';return}
+ if(!joined){if(!$('#nm'))app.innerHTML=`<h2>♠ Party Poker</h2><p>New to poker? No problem. The coach teaches you as you play.</p><input id="nm" maxlength="14" placeholder="Your name"><input id="cd" maxlength="4" placeholder="Room code shown on the TV" value="${/^#[A-Za-z]{4}$/.test(location.hash)?location.hash.slice(1).toUpperCase():''}" style="margin-top:8px;text-transform:uppercase"><div class="row"><button onclick="joinGo()">Join the table</button></div><div class="row"><button class="sec" onclick="host()">📺 Use this screen as the TV table</button></div>${rules()}`;return}
+ let p=S&&S.pl.find(x=>x.id==id);if(!p){app.innerHTML='<h3>Joining the table…</h3><small>If this stays here, check the room code and that the TV screen is open.</small><div class="row"><button class="sec" onclick="leave()">Change name or room code</button></div>';return}
  let h=`<div class="bar"><b>${E(p.name)}</b><span>💰 ${p.chips}</span><span>🛟 ${p.lives}</span></div><div class="msg">🎙️ ${E(S.msg)}</div>`;
  if(S.ph=='lobby')h+='<p>You’re in! Waiting for the host to deal.</p>';
  else{h+=`<div class="tbl">Pot <b>${S.pot}</b><br>${S.board.map(cd).join('')||'<small>no shared cards yet</small>'}</div>`;
-  h+=`<div class="big" style="text-align:center">${Hh&&!p.wait?Hh.map(cd).join(''):'<small>Sit this hand out; you’re in next round.</small>'}</div>`;
+  h+=`<div class="big" style="text-align:center">${Hh&&!p.wait?Hh.map(cd).join(''):'<small>You joined mid-hand. You’ll get cards in the next hand.</small>'}</div>`;
   let my=S.ph=='play'&&S.pl[S.cur]&&S.pl[S.cur].id==id;
   if(my&&Hh){let tc=Math.min(S.bet-p.bet,p.chips),mx=p.bet+p.chips,r1=Math.min(S.bet+20,mx),r2=Math.min(Math.max(r1,S.bet+S.pot),mx);
    h+=`<div class="turn">Your turn! ${tc?'It costs '+tc+' to stay in.':'Nobody has bet yet.'}</div><div class="row"><button class="dn" onclick="go('f')">Fold</button><button onclick="go('c')">${tc?'Call '+tc:'Check'}</button></div>`;
@@ -134,10 +135,11 @@ function ph(){if(mode!='phone')return;
   else if(S.ph=='play')h+=`<div class="turn mu">Waiting for ${E((S.pl[S.cur]||{}).name||'the dealer')}…</div>`;
   if(S.rev)h+='<div>'+S.pl.filter(x=>S.rev[x.id]).map(x=>`<div>${E(x.name)}: ${S.rev[x.id].c.map(cd).join('')} <small>${S.rev[x.id].h}</small></div>`).join('')+'</div>';
   h+='<small>'+S.pl.map(x=>`${E(x.name)} ${x.chips}${x.folded&&S.ph=='play'?' (folded)':''}`).join(' · ')+'</small>'}
- app.innerHTML=h+RULES}
+ app.innerHTML=h+rules()}
 // ---------- start ----------
 if(location.hash=='#tv')mode='tv';ph();
 room.on('st',m=>{if(mode=='phone'&&m.data){S=m.data;ph()}});room.on('hands',m=>{if(mode=='phone'){Hh=(m.data||{})[id]||null;ph()}});
 setInterval(()=>{if(joined&&mode=='phone'){if(!link){if(++wt%3==0)connect(joinCode)}else if(!(S&&S.pl.some(p=>p.id==id)))sendJoin()}},2500);
+try{let q=JSON.parse(sessionStorage.pj||'null');if(q&&mode=='phone'){myName=q[0];joined=true;connect(q[1])}}catch(e){}
 if(mode=='tv')host();else ph();
 </script></body></html>
