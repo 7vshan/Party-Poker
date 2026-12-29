@@ -16,7 +16,7 @@ input{font:inherit;padding:.7em;border-radius:10px;border:1px solid var(--bd);wi
 .msg,.say{background:var(--cd);border-left:4px solid var(--ac);padding:8px 12px;border-radius:8px;margin:10px 0}.say{font-size:1.2em}
 .cd{display:inline-block;min-width:1.7em;text-align:center;background:#fff;color:#111;border:1px solid #aaa;border-radius:6px;padding:.3em .25em;margin:2px;font-weight:700}
 .cd.r{color:#c4352b}.cd.bk{background:repeating-linear-gradient(45deg,#2a5aa8,#2a5aa8 4px,#1d4584 4px,#1d4584 8px);color:transparent}
-.big .cd{font-size:2.3rem}.tbl .cd{font-size:1.7rem}body.tv .seat .cd{font-size:1.9rem}.bdg{display:inline-block;font-size:.7em;font-weight:800;border-radius:999px;padding:.05em .5em;margin-right:4px;background:#f5c542;color:#222}.bdg.sb{background:#7fd1ff}.bdg.bb{background:#ff9bd0}.deck{position:relative;width:130px;height:96px;margin:6px auto}.deck i{position:absolute;left:36px;width:56px;height:80px;border-radius:8px;border:2px solid #fff;box-sizing:border-box;background:repeating-linear-gradient(45deg,#2a5aa8,#2a5aa8 4px,#1d4584 4px,#1d4584 8px);box-shadow:0 2px 6px rgba(0,0,0,.4);animation:shf .55s ease-in-out infinite alternate}body.tv .deck{transform:scale(1.5);margin:30px auto}@keyframes shf{0%{transform:translateX(-38px) rotate(-10deg)}50%{transform:translateX(0) rotate(0)}100%{transform:translateX(38px) rotate(10deg)}}.felt{position:relative;width:100%;height:74vh;min-height:480px;margin:8px 0}.felt::before{content:'';position:absolute;inset:11% 9%;border-radius:50%;background:radial-gradient(ellipse at center,#1d8553,#0c4a2d);border:12px solid #5b3a1d;box-shadow:inset 0 0 40px rgba(0,0,0,.5),0 6px 24px rgba(0,0,0,.5)}.felt .seat{position:absolute;transform:translate(-50%,-50%);width:210px;margin:0;box-sizing:border-box;text-align:center;z-index:1}.ctr{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;color:#fff;z-index:1}.ctr .cd{font-size:2.8rem}.ctr .pot{font-size:1.5rem;margin-bottom:6px}.tbl{text-align:center;margin:8px 0}.turn{font-weight:700;margin:10px 0 4px}.mu{color:var(--mu)}
+.big .cd{font-size:2.3rem}.tbl .cd{font-size:1.7rem}body.tv .seat .cd{font-size:1.9rem}.bdg{display:inline-block;font-size:.7em;font-weight:800;border-radius:999px;padding:.05em .5em;margin-right:4px;background:#f5c542;color:#222}.bdg.sb{background:#7fd1ff}.bdg.bb{background:#ff9bd0}.deck{position:relative;width:130px;height:96px;margin:6px auto}.deck i{position:absolute;left:36px;width:56px;height:80px;border-radius:8px;border:2px solid #fff;box-sizing:border-box;background:repeating-linear-gradient(45deg,#2a5aa8,#2a5aa8 4px,#1d4584 4px,#1d4584 8px);box-shadow:0 2px 6px rgba(0,0,0,.4);animation:shf .55s ease-in-out infinite alternate}body.tv .deck{transform:scale(1.5);margin:30px auto}@keyframes shf{0%{transform:translateX(-38px) rotate(-10deg)}50%{transform:translateX(0) rotate(0)}100%{transform:translateX(38px) rotate(10deg)}}.tvh button{white-space:nowrap}body.tv .felt{height:calc(100vh - 215px);min-height:420px}.ovl{position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:50;overflow:auto;display:flex;justify-content:center;padding:16px;box-sizing:border-box}.ovp{background:var(--bg);color:var(--fg);border-radius:14px;padding:14px;max-width:1000px;width:100%;height:fit-content}.felt{position:relative;width:100%;height:74vh;min-height:480px;margin:8px 0}.felt::before{content:'';position:absolute;inset:11% 9%;border-radius:50%;background:radial-gradient(ellipse at center,#1d8553,#0c4a2d);border:12px solid #5b3a1d;box-shadow:inset 0 0 40px rgba(0,0,0,.5),0 6px 24px rgba(0,0,0,.5)}.felt .seat{position:absolute;transform:translate(-50%,-50%);width:210px;margin:0;box-sizing:border-box;text-align:center;z-index:1}.ctr{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;color:#fff;z-index:1}.ctr .cd{font-size:2.8rem}.ctr .pot{font-size:1.5rem;margin-bottom:6px}.tbl{text-align:center;margin:8px 0}.turn{font-weight:700;margin:10px 0 4px}.mu{color:var(--mu)}
 .coach{background:var(--cd);border:2px solid var(--ac);border-radius:12px;padding:10px 12px;margin:10px 0}
 .seats{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}.seat{background:var(--cd);border:1px solid var(--bd);border-radius:12px;padding:8px 10px}
 .seat.turn{border:3px solid var(--ac)}.seat.out{opacity:.45}.join{text-align:center;margin:12px 0;word-break:break-all}
@@ -24,7 +24,7 @@ input{font:inherit;padding:.7em;border-radius:10px;border:1px solid var(--bd);wi
 </style><script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script></head><body><div id="app"></div>
 <script>
 const $=s=>document.querySelector(s),app=$('#app'),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const VER='v18',RK='23456789TJQKA',SU='♣♦♥♠',CAT=['High card','One pair','Two pair','Three of a kind','Straight','Flush','Full house','Four of a kind','Straight flush'];
+const VER='v20',RK='23456789TJQKA',SU='♣♦♥♠',CATHI=['हाई कार्ड','वन पेयर','टू पेयर','थ्री ऑफ़ अ काइंड','स्ट्रेट','फ़्लश','फ़ुल हाउस','फ़ोर ऑफ़ अ काइंड','स्ट्रेट फ़्लश'],CAT=['High card','One pair','Two pair','Three of a kind','Straight','Flush','Full house','Four of a kind','Straight flush'];
 const cd=c=>{let s=c/13|0,r=RK[c%13];return `<span class="cd${s==1||s==2?' r':''}">${r=='T'?10:r}${SU[s]}</span>`},bk='<span class="cd bk">♠♠</span>';
 const RND=a=>a[Math.random()*a.length|0];
 const deckAnim=()=>'<div class="deck">'+[0,1,2,3,4,5,6].map(k=>`<i style="animation-delay:${k*.07}s;top:${k*2}px;animation-direction:${k%2?'alternate-reverse':'alternate'}"></i>`).join('')+'</div>';
@@ -37,7 +37,10 @@ const K=(r,u)=>RK.indexOf(r)+13*u,RANKS=[['Straight flush','Five in a row, all t
  ['Two pair','Two different pairs',[K('J',0),K('J',1),K('4',2),K('4',3),K('A',0)]],
  ['One pair','Two cards of the same rank',[K('T',0),K('T',1),K('A',2),K('7',3),K('3',0)]],
  ['High card','No match: the highest card counts',[K('A',0),K('J',1),K('8',2),K('5',3),K('2',0)]]];
-let sentTk=-1,dealKey='',lastRx=Date.now(),nt='',rv=0,rtk=-1,rmn=0,rmx=0,rk=0;const rules=()=>`<details${rk?' open':''} ontoggle="rk=this.open"><summary>Hand rankings (best to worst)</summary><div class="rk">${RANKS.map((r,i)=>`<div class="rr"><b>${i+1}. ${r[0]}</b><small>${r[1]}</small><div>${r[2].map(cd).join('')}</div></div>`).join('')}</div><small>Everyone gets 2 private cards. 5 shared cards come out in 3 steps (flop, turn, river). Your best 5 of the 7 cards wins.</small></details>`;
+let sentTk=-1,dealKey='',lastRx=Date.now(),nt='',rv=0,rtk=-1,rmn=0,rmx=0,rk=0,rkOpen=false;const rankBody=()=>`<div class="rk">${RANKS.map((r,i)=>`<div class="rr"><b>${i+1}. ${r[0]}</b><small>${r[1]}</small><div>${r[2].map(cd).join('')}</div></div>`).join('')}</div><small>Everyone gets 2 private cards. 5 shared cards come out in 3 steps (flop, turn, river). Your best 5 of the 7 cards wins.</small>`;
+const rules=()=>`<details${rk?' open':''} ontoggle="rk=this.open"><summary>Hand rankings (best to worst)</summary>${rankBody()}</details>`;
+function toggleRk(){rkOpen=!rkOpen;tv()}
+function fs(){let d=document,e=d.documentElement;try{if(d.fullscreenElement||d.webkitFullscreenElement)(d.exitFullscreen||d.webkitExitFullscreen).call(d);else(e.requestFullscreen||e.webkitRequestFullscreen).call(e)}catch(x){}setTimeout(()=>{if(mode=='tv')tv()},400)}
 let room=null,peer=null,conn=null,conns=[],hostCode='',joinCode='',link=false,wt=0,mode='phone',S=null,Hh=null,joined=false,myName='',adv=null,usedTk=-1,voice=false,T;
 let id=Math.random().toString(36).slice(2,10);try{id=sessionStorage.pid||(sessionStorage.pid=id)}catch(e){}
 // ---------- poker engine ----------
@@ -65,45 +68,53 @@ const rx=m=>{lastRx=Date.now();if(m&&hd[m.t])hd[m.t]({data:m.d})};
 function connect(code){joinCode=code;link=false;try{peer&&peer.destroy()}catch(e){}peer=new Peer();peer.on('error',()=>{});
  peer.on('open',()=>{conn=peer.connect('pp-'+code,{reliable:true});conn.on('open',()=>{link=true;sendJoin()});conn.on('close',()=>{link=false});conn.on('data',rx)})}
 function mkPeer(){hostCode=[...Array(4)].map(()=>'ABCDEFGHJKMNPQRSTUVWXYZ'[Math.random()*23|0]).join('');peer=new Peer('pp-'+hostCode);
- peer.on('error',e=>{if(e.type=='unavailable-id')mkPeer();else{sayT('Connection trouble. Reload this TV page.');tv()}});
+ peer.on('error',e=>{if(e.type=='unavailable-id')mkPeer();else{sayT('Connection trouble. Reload this TV page.','कनेक्शन में दिक्कत है। इस टीवी पेज को दोबारा लोड करें।');tv()}});
  peer.on('open',()=>tv());peer.on('connection',c=>{conns.push(c);c.on('data',rx);c.on('close',()=>{conns=conns.filter(x=>x!=c)});c.on('open',()=>{pub();room.emit('hands',H)})})}
 // ---------- host (TV) ----------
-let G={ph:'lobby',game:0,pl:[],board:[],pot:0,cur:-1,bet:0,dealer:-1,st:0,msg:'Waiting for players to join…',log:[],rev:null,tk:0},deck=[],H={};
-let pend='',sq=0,vs=[];
-function sayT(t){let had=!!pend;pend=had?pend+' '+t:t;G.msg=pend;if(had)G.log[0]=pend;else{G.log.unshift(pend);G.log.length=Math.min(G.log.length,5)}}
+let G={ph:'lobby',game:0,pl:[],board:[],pot:0,cur:-1,bet:0,dealer:-1,st:0,msg:'Waiting for players to join…',msgHi:'खिलाड़ियों के जुड़ने का इंतज़ार है…',log:[],rev:null,tk:0},deck=[],H={};
+let pend='',pendHi='',sq=0,vs=[],LANG=(()=>{try{return localStorage.lang||'en'}catch(e){return 'en'}})();const LNAME={en:'English',hi:'हिन्दी',both:'English + हिन्दी'};
+function sayT(t,h){h=h||t;let had=!!pend;pend=had?pend+' '+t:t;pendHi=had?pendHi+' '+h:h;G.msg=pend;G.msgHi=pendHi;if(had)G.log[0]=pend;else{G.log.unshift(pend);G.log.length=Math.min(G.log.length,5)}}
 function loadV(){try{vs=speechSynthesis.getVoices()||[]}catch(e){}}
 function pickVoice(){if(!vs.length)loadV();let en=vs.filter(v=>/^en/i.test(v.lang||''));return en.find(v=>/female/i.test(v.name))||en.find(v=>/zira|aria|jenny|michelle|sonia|libby|hazel|susan|samantha|victoria|karen|moira|tessa|fiona|serena|allison|ava|joanna|catherine|google us english|google uk english female/i.test(v.name))||null}
-function speak(){if(!pend)return;let t=pend;pend='';if(!(voice&&mode=='tv'&&window.speechSynthesis))return;try{let u=new SpeechSynthesisUtterance(t),v=pickVoice();if(v)u.voice=v;u.lang=(v&&v.lang)||'en-US';u.pitch=1.15;u.rate=1;u.onend=u.onerror=()=>{sq=Math.max(0,sq-1)};if(sq>3){speechSynthesis.cancel();sq=0}sq++;speechSynthesis.speak(u)}catch(e){}}
-try{window.speechSynthesis&&(speechSynthesis.onvoiceschanged=loadV)}catch(e){}
+function pickVoiceHi(){if(!vs.length)loadV();let hv=vs.filter(v=>/^hi/i.test(v.lang||''));return hv.find(v=>/swara|kalpana|lekha|female/i.test(v.name))||hv.find(v=>!/hemant/i.test(v.name))||hv[0]||null}
+function noHi(){if(!vs.length)loadV();return vs.length>0&&!vs.some(v=>/^hi/i.test(v.lang||''))}
+function speakRaw(en,hi){if(!(voice&&mode=='tv'&&window.speechSynthesis))return;
+ const q=(t,isHi)=>{try{let v=isHi?pickVoiceHi():pickVoice(),u=new SpeechSynthesisUtterance(t);if(v)u.voice=v;u.lang=isHi?'hi-IN':((v&&v.lang)||'en-US');u.pitch=1.15;u.rate=1;u.onend=u.onerror=()=>{sq=Math.max(0,sq-1)};if(sq>6){speechSynthesis.cancel();sq=0}sq++;speechSynthesis.speak(u)}catch(e){}};
+ if(LANG!='hi')q(en,false);if(LANG!='en'&&!noHi())q(hi||en,true)}
+function speak(){if(!pend)return;let t=pend,h=pendHi;pend=pendHi='';speakRaw(t,h)}
+function setLang(l){LANG=l;try{localStorage.lang=l}catch(e){}loadV();speakRaw(l=='hi'?'Commentary in Hindi.':l=='both'?'Commentary in English and Hindi.':'Commentary in English.','कमेंट्री अब हिन्दी में।');pub()}
+function cycLang(){setLang({en:'hi',hi:'both',both:'en'}[LANG])}
+function msgHtml(g){return g.lang=='hi'?E(g.msgHi||g.msg):g.lang=='both'?E(g.msg)+'<br>'+E(g.msgHi||g.msg):E(g.msg)}
+try{window.speechSynthesis&&(speechSynthesis.onvoiceschanged=()=>{loadV();if(mode=='tv')tv()})}catch(e){}
 const nx=i=>{let n=G.pl.length,c=i;for(let k=0;k<n;k++){c=(c+1)%n;if(!G.pl[c].out)return c}return i};
-const nxtMsg=()=>{let p=G.pl[G.cur];if(p)sayT(`Next: ${p.name}.`)};
-const snap=()=>({v:VER,sb:G.sb,bb:G.bb,blinds:'10/20',ph:G.ph,game:G.game,board:G.board,pot:G.pot,cur:G.cur,bet:G.bet,st:G.st,msg:G.msg,log:G.log,rev:G.rev,tk:G.tk,dealer:G.dealer,nd:G.pl.length?nx(G.dealer):0,
+const nxtMsg=()=>{let p=G.pl[G.cur];if(p)sayT(`Next: ${p.name}.`,`अगली बारी: ${p.name}।`)};
+const snap=()=>({v:VER,lang:LANG,msgHi:G.msgHi,sb:G.sb,bb:G.bb,blinds:'10/20',ph:G.ph,game:G.game,board:G.board,pot:G.pot,cur:G.cur,bet:G.bet,st:G.st,msg:G.msg,log:G.log,rev:G.rev,tk:G.tk,dealer:G.dealer,nd:G.pl.length?nx(G.dealer):0,
  pl:G.pl.map(p=>({id:p.id,name:p.name,chips:p.chips,lives:p.lives,bet:p.bet,folded:p.folded,allin:p.allin,wait:p.wait,out:p.out}))});
 let lj='';function pub(){speak();let n=snap(),j=JSON.stringify(n);S=n;if(j!=lj){lj=j;tv()}room&&room.emit('st',S)}
 function post(i,a){let p=G.pl[i];a=Math.min(a,p.chips);p.chips-=a;p.bet+=a;p.tot+=a;G.pot+=a;if(!p.chips)p.allin=true}
 function nextActor(from){let n=G.pl.length,c=from;for(let k=0;k<n;k++){c=(c+1)%n;let q=G.pl[c];if(!q.folded&&!q.allin&&!(q.acted&&q.bet==G.bet))return c}return -1}
-let RT;function armReminder(){clearTimeout(RT);if(G.ph!='play'||G.cur<0)return;let tk=G.tk;RT=setTimeout(()=>{if(G.ph=='play'&&G.tk==tk&&G.cur>=0){sayT(`Reminder: ${G.pl[G.cur].name}, it’s your turn.`);pub();armReminder()}},40000)}
+let RT;function armReminder(){clearTimeout(RT);if(G.ph!='play'||G.cur<0)return;let tk=G.tk;RT=setTimeout(()=>{if(G.ph=='play'&&G.tk==tk&&G.cur>=0){sayT(`Reminder: ${G.pl[G.cur].name}, it’s your turn.`,`याद दिलाना: ${G.pl[G.cur].name}, आपकी बारी है।`);pub();armReminder()}},40000)}
 function startHand(){if(G.ph=='shuffle'||G.ph=='play')return;G.pl.forEach(p=>{p.wait=false;p.out=p.out||p.chips<=0});let ps=G.pl.filter(p=>!p.out);
- if(ps.length<2){if(G.game>0&&ps.length==1){G.ph='over';G.cur=-1;sayT(`${ps[0].name} wins the whole game with ${ps[0].chips} chips.`)}else{G.ph='lobby';sayT('Need at least 2 players to deal.')}return pub()}
- G.ph='shuffle';G.board=[];G.pot=0;G.rev=null;G.cur=-1;G.bet=0;H={};G.pl.forEach(p=>{p.bet=0;p.allin=false;p.folded=true;p.acted=true});sayT('Shuffling the deck.');pub();room&&room.emit('hands',H);clearTimeout(RT);setTimeout(dealHand,2600)}
+ if(ps.length<2){if(G.game>0&&ps.length==1){G.ph='over';G.cur=-1;sayT(`${ps[0].name} wins the whole game with ${ps[0].chips} chips.`,`${ps[0].name} पूरा गेम जीत गए, ${ps[0].chips} चिप्स के साथ।`)}else{G.ph='lobby';sayT('Need at least 2 players to deal.','कम से कम 2 खिलाड़ी चाहिए।')}return pub()}
+ G.ph='shuffle';G.board=[];G.pot=0;G.rev=null;G.cur=-1;G.bet=0;H={};G.pl.forEach(p=>{p.bet=0;p.allin=false;p.folded=true;p.acted=true});sayT('Shuffling the deck.','ताश फेंटे जा रहे हैं।');pub();room&&room.emit('hands',H);clearTimeout(RT);setTimeout(dealHand,2600)}
 function dealHand(){let ps=G.pl.filter(p=>!p.out);if(ps.length<2||G.ph!='shuffle')return;G.game++;G.ph='play';G.st=0;G.board=[];G.pot=0;G.rev=null;H={};deck=[...Array(52).keys()];
  for(let i=51;i>0;i--){let j=Math.random()*(i+1)|0;[deck[i],deck[j]]=[deck[j],deck[i]]}
  G.dealer=nx(G.dealer);G.pl.forEach(p=>{p.bet=0;p.tot=0;p.allin=false;p.acted=!!p.out;p.folded=!!p.out;if(!p.out)H[p.id]=[deck.pop(),deck.pop()]});
  let sb=ps.length==2?G.dealer:nx(G.dealer),bb=nx(sb);G.sb=sb;G.bb=bb;post(sb,10);post(bb,20);G.bet=20;G.cur=nextActor(bb);G.tk++;
- sayT(`Game ${G.game}${G.game<=3?' (trial, coach on)':''}. ${G.pl[G.dealer].name} deals. ${G.pl[sb].name} posts 10, ${G.pl[bb].name} posts 20.`);
+ sayT(`Game ${G.game}${G.game<=3?' (trial, coach on)':''}. ${G.pl[G.dealer].name} deals. ${G.pl[sb].name} posts 10, ${G.pl[bb].name} posts 20.`,`गेम ${G.game}${G.game<=3?' (ट्रायल, कोच चालू)':''}। ${G.pl[G.dealer].name} बाँट रहे हैं। ${G.pl[sb].name} ने छोटा ब्लाइंड 10 दिया, ${G.pl[bb].name} ने बड़ा ब्लाइंड 20।`);
  if(G.cur<0){pub();room&&room.emit('hands',H);return void setTimeout(()=>G.ph=='play'&&street(),1500)}
  nxtMsg();pub();room&&room.emit('hands',H);armReminder()}
 function newGame(){G.pl.forEach(p=>{p.chips=1000;p.out=false;p.lives=3});G.game=0;G.dealer=-1;startHand()}
 function act(i,t,x){let p=G.pl[i],tc=G.bet-p.bet,mx=p.bet+p.chips;
- if(t=='f'){p.folded=true;sayT(`${p.name} folds.`)}
+ if(t=='f'){p.folded=true;sayT(`${p.name} folds.`,`${p.name} ने फ़ोल्ड किया।`)}
  else{let to=t=='r'?Math.min(Math.max(x|0,G.bet+20),mx):0;
-  if(t=='r'&&to>G.bet){post(i,to-p.bet);G.bet=Math.max(G.bet,p.bet);G.pl.forEach(q=>{if(q!=p&&!q.folded&&!q.allin)q.acted=false});sayT(p.allin?`${p.name} is all in for ${p.bet}.`:`${p.name} raises to ${p.bet}.`)}
-  else{let c=Math.min(tc,p.chips);post(i,tc);sayT(c?(p.allin?`${p.name} calls ${c} and is all in.`:`${p.name} calls ${c}.`):`${p.name} checks.`)}}
+  if(t=='r'&&to>G.bet){post(i,to-p.bet);G.bet=Math.max(G.bet,p.bet);G.pl.forEach(q=>{if(q!=p&&!q.folded&&!q.allin)q.acted=false});sayT(p.allin?`${p.name} is all in for ${p.bet}.`:`${p.name} raises to ${p.bet}.`,p.allin?`${p.name} ने ${p.bet} के साथ ऑल-इन किया।`:`${p.name} ने रेज़ किया, कुल ${p.bet}।`)}
+  else{let c=Math.min(tc,p.chips);post(i,tc);sayT(c?(p.allin?`${p.name} calls ${c} and is all in.`:`${p.name} calls ${c}.`):`${p.name} checks.`,c?(p.allin?`${p.name} ने ${c} कॉल किया और ऑल-इन।`:`${p.name} ने ${c} कॉल किया।`):`${p.name} ने चेक किया।`)}}
  p.acted=true;adv_()}
 function adv_(){let al=G.pl.filter(p=>!p.folded);if(al.length==1)return finish(false);
  if(al.filter(p=>!p.allin).every(p=>p.acted&&p.bet==G.bet))return street();G.cur=nextActor(G.cur);G.tk++;nxtMsg();pub();armReminder()}
 function street(){G.pl.forEach(p=>{p.bet=0;p.acted=false});G.bet=0;if(G.st==3)return finish(true);
- G.st++;for(let k=G.st==1?3:1;k--;)G.board.push(deck.pop());sayT(['','Flop dealt.','Turn dealt.','River dealt.'][G.st]);G.tk++;
+ G.st++;for(let k=G.st==1?3:1;k--;)G.board.push(deck.pop());sayT(['','Flop dealt.','Turn dealt.','River dealt.'][G.st],['','फ़्लॉप खुला।','टर्न खुला।','रिवर खुला।'][G.st]);G.tk++;
  let able=G.pl.filter(p=>!p.folded&&!p.allin);if(able.length<2){G.cur=-1;pub();return void setTimeout(()=>G.ph=='play'&&street(),2500)}
  G.cur=nextActor(G.dealer);nxtMsg();pub();armReminder()}
 function finish(sd){clearTimeout(RT);G.ph='show';G.cur=-1;G.tk++;let al=G.pl.filter(p=>!p.folded),won={},top=0;
@@ -113,19 +124,20 @@ function finish(sd){clearTimeout(RT);G.ph='show';G.cur=-1;G.tk++;let al=G.pl.fil
   lv.forEach(l=>{let amt=G.pl.reduce((a,p)=>a+Math.min(p.tot,l)-Math.min(p.tot,pv),0),el=al.filter(p=>p.tot>=l);pv=l;if(!el.length)el=al;
    let m=Math.max(...el.map(p=>p.s)),w=el.filter(p=>p.s==m),sh=amt/w.length|0;w.forEach((p,i)=>{let g=sh+(i?0:amt-sh*w.length);p.chips+=g;won[p.name]=(won[p.name]||0)+g})})}
  let bu=G.pl.filter(p=>p.chips<=0&&!p.out).map(p=>p.name);G.pl.forEach(p=>{if(p.chips<=0)p.out=true});
- let ws=Object.keys(won).map(n=>`${n} (+${won[n]})`).join(' & '),m=sd?`${ws} wins with ${CAT[top/1e6|0]}.`:`${ws} wins. Everyone else folded.`;
- if(bu.length)m+=` ${bu.join(', ')} out of chips.`;let left=G.pl.filter(p=>!p.out);
- if(left.length<2){G.ph='over';m+=` ${left[0].name} wins the whole game with ${left[0].chips} chips.`}else m+=` ${G.pl[nx(G.dealer)].name} deals next.`;
- sayT(m);pub()}
-async function host(){mode='tv';rk=1;document.body.classList.add('tv');S=snap();tv();mkPeer();
+ let ws=Object.keys(won).map(n=>`${n} (+${won[n]})`).join(' & '),m=sd?`${ws} wins with ${CAT[top/1e6|0]}.`:`${ws} wins. Everyone else folded.`,wh=Object.keys(won).map(n=>`${n} को ${won[n]} चिप्स मिले`).join(' और '),mh=sd?`${wh}, ${CATHI[top/1e6|0]} के साथ।`:`${wh}। बाकी सबने फ़ोल्ड किया।`;
+ if(bu.length){m+=` ${bu.join(', ')} out of chips.`;mh+=` ${bu.join(', ')} के चिप्स खत्म।`}let left=G.pl.filter(p=>!p.out);
+ if(left.length<2){G.ph='over';m+=` ${left[0].name} wins the whole game with ${left[0].chips} chips.`;mh+=` ${left[0].name} पूरा गेम जीत गए, ${left[0].chips} चिप्स के साथ।`}else{m+=` ${G.pl[nx(G.dealer)].name} deals next.`;mh+=` अगली बाँट: ${G.pl[nx(G.dealer)].name}।`}
+ sayT(m,mh);pub()}
+async function host(){mode='tv';document.addEventListener&&document.addEventListener('fullscreenchange',()=>tv());document.body.classList.add('tv');S=snap();tv();mkPeer();
  setInterval(()=>{pub();room.emit('hands',H)},3000);
  room.on('join',m=>{let d=m.data||{},i=String(d.id||'').slice(0,12),n=String(d.name||'Player').slice(0,14);if(!i)return;let p=G.pl.find(x=>x.id==i);if(!p){p=G.pl.find(x=>x.name.toLowerCase()==n.toLowerCase());if(p){if(H[p.id]){H[i]=H[p.id];delete H[p.id]}p.id=i}}
-  if(p)p.name=n;else if(G.pl.length<8){G.pl.push({id:i,name:n,chips:1000,lives:3,bet:0,tot:0,folded:true,allin:false,acted:true,wait:G.ph=='play'});sayT(`${n} joined.`)}pub();room.emit('hands',H)});
+  if(p)p.name=n;else if(G.pl.length<8){G.pl.push({id:i,name:n,chips:1000,lives:3,bet:0,tot:0,folded:true,allin:false,acted:true,wait:G.ph=='play'});sayT(`${n} joined.`,`${n} टेबल पर आ गए।`)}pub();room.emit('hands',H)});
  room.on('deal',m=>{let d=m.data||{},p=G.pl.find(x=>x.id==d.id),nd=G.pl.length?G.pl[nx(G.dealer)]:null,why='';
   if(!p)why='The table does not know you yet. Reload and join again.';else if(G.ph!='show'&&G.ph!='lobby')why='A hand is already in progress.';else if(!nd||nd.id!=d.id)why='Only '+(nd?nd.name:'the dealer')+' can deal.';else if(G.pl.filter(x=>!x.out).length<2)why='You need at least 2 players.';
   if(why)room.emit('note',{id:d.id,text:why});else startHand()});room.on('newgame',m=>{let d=m.data||{};if(G.ph=='over'&&G.pl.some(x=>x.id==d.id&&!x.out))newGame()});room.on('act',m=>{let d=m.data||{},p=G.pl[G.cur];if(G.ph!='play'||!p||p.id!=d.id||!'fcr'.includes(d.t))return;act(G.cur,d.t,d.x)});
  room.on('life',m=>{let p=G.pl.find(x=>x.id==(m.data||{}).id);if(p&&G.ph=='play'&&G.game>3&&p.lives>0&&p.lt!=G.tk){p.lt=G.tk;p.lives--;pub()}})}
-function tv(){let g=S,h=`<div class="tvh"><b>♠ Party Poker</b><span>Room <b>${hostCode||'…'}</b> · Blinds ${g.blinds||'10/20'} · Game ${g.game||'–'}${g.game&&g.game<=3?' · TRIAL, coach on':''}</span><button class="sec" onclick="vt()">${voice?'🔊':'🔇'} Read actions aloud</button></div><div class="say">${E(g.msg)}</div>`;
+function tv(){let g=S,h=`<div class="tvh"><b>♠ Party Poker</b><span>Room <b>${hostCode||'…'}</b> · Blinds ${g.blinds||'10/20'} · Game ${g.game||'–'}${g.game&&g.game<=3?' · TRIAL, coach on':''}</span><span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button class="sec" onclick="toggleRk()">📖 Rankings</button><button class="sec" onclick="fs()">${document.fullscreenElement||document.webkitFullscreenElement?'🗗 Exit full screen':'⛶ Full screen'}</button><button class="sec" onclick="cycLang()">🌐 ${LNAME[LANG]}</button><button class="sec" onclick="vt()">${voice?'🔊':'🔇'} Read actions aloud</button></span></div><div class="say">${msgHtml(g)}</div>`;
+ if(g.ph=='lobby')h+=`<div class="seat" style="margin:8px 0;text-align:center"><b>🗣️ Commentary language · कमेंट्री की भाषा</b><div class="row">${[['en','English'],['hi','हिन्दी'],['both','English + हिन्दी']].map(([k,n])=>`<button${LANG==k?'':' class="sec"'} onclick="setLang('${k}')">${n}</button>`).join('')}</div><small>You can change this any time from the 🌐 button on top.</small>${LANG!='en'&&noHi()?'<br><small>No Hindi voice found on this device, so Hindi will be shown as text only.</small>':''}</div>`;
  if(g.ph=='lobby')h+=`<div class="join">Open this link on your phone:<br><b>${E(location.href.split('#')[0])}</b><br>Room code: <b style="font-size:2em;letter-spacing:.2em">${hostCode||'…'}</b></div>`;
  if(g.ph=='lobby')h+=`<div class="seat" style="margin:8px 0"><b>📱 Set up your phone before playing</b><ol style="font-size:.85em"><li>Join the same Wi-Fi as this screen.</li><li>Open the link in Safari or Chrome, not inside WhatsApp or another app.</li><li>iPhone: Settings → Display &amp; Brightness → Auto-Lock → Never.<br>Android: Settings → Display → Screen timeout → longest.</li><li>Turn off Low Power Mode (iPhone) or Battery Saver (Android).</li><li>Type your name and the room code shown above, then tap Join.</li><li>Keep the page open and the screen on during the game.</li></ol></div>`;
  h+=`<div class="felt"><div class="ctr">${g.ph=='shuffle'?deckAnim()+'<div class="pot">Shuffling the deck…</div>':`<div class="pot">Pot <b>${g.pot}</b></div><div>${g.board.map(cd).join('')||'&nbsp;'}</div>`}</div>`+g.pl.map((p,i)=>{let n=g.pl.length,a=(90+i*360/n)*Math.PI/180,x=50+42*Math.cos(a),y=50+38*Math.sin(a),r=g.rev&&g.rev[p.id],c=r?r.c.map(cd).join('')+`<br><small>${r.h}</small>`:g.ph=='play'&&!p.folded&&!p.wait&&!p.out?bk+bk:'';
@@ -133,8 +145,8 @@ function tv(){let g=S,h=`<div class="tvh"><b>♠ Party Poker</b><span>Room <b>${
  if(g.ph=='lobby')h+=`<div class="row" style="margin-top:12px"><button onclick="startHand()">Deal the first hand</button></div>`;
  else if(g.ph=='show')h+=`<div class="row" style="margin-top:12px"><button class="sec" onclick="startHand()">Deal next hand (host backup)</button></div>`;
  else if(g.ph=='over')h+=`<div class="row" style="margin-top:12px"><button onclick="newGame()">New game (everyone back to 1000)</button></div>`;
- app.innerHTML=h+rules()+'<p><small>Version '+VER+'</small></p>'}
-function vt(){voice=!voice;if(voice)sayT(G.msg);tv()}
+ app.innerHTML=h+(rkOpen?`<div class="ovl" onclick="toggleRk()"><div class="ovp" onclick="event.stopPropagation()"><div class="row"><b style="flex:1;font-size:1.3em">Hand rankings (best to worst)</b><button class="sec" onclick="toggleRk()">✕ Close</button></div>${rankBody()}</div></div>`:'')+'<p><small>Version '+VER+'</small></p>'}
+function vt(){voice=!voice;if(voice)speakRaw(G.msg,G.msgHi);tv()}
 // ---------- phone ----------
 function go(t,x){if(!S||sentTk==S.tk)return;sentTk=S.tk;room.emit('act',{id,t,x});ph();setTimeout(()=>{if(S&&sentTk==S.tk){sentTk=-1;nt='The table did not reply. Your buttons are back. Try again.';ph();setTimeout(()=>{nt='';ph()},4000)}},5000)}
 const sendJoin=()=>room.emit('join',{id,name:myName});
@@ -149,7 +161,7 @@ function ph(){if(mode!='phone')return;
  if(!room){app.innerHTML='<h2>♠ Party Poker</h2><p>Connecting… this game needs live access on claude.ai. If this stays here, open the link while signed in.</p>';return}
  if(!joined){if(!$('#nm'))app.innerHTML=`<h2>♠ Party Poker</h2><p>New to poker? No problem. The coach teaches you as you play for 3 games, and 3 lifelines are provided.</p><input id="nm" maxlength="14" placeholder="Your name"><input id="cd" maxlength="4" placeholder="Room code shown on the TV" value="${/^#[A-Za-z]{4}$/.test(location.hash)?location.hash.slice(1).toUpperCase():''}" style="margin-top:8px;text-transform:uppercase"><div class="row"><button onclick="joinGo()">Join the table</button></div><div class="row"><button class="sec" onclick="host()">📺 Use this screen as the TV table</button></div>${rules()}`;return}
  let p=S&&S.pl.find(x=>x.id==id);if(!p){app.innerHTML='<h3>Joining the table…</h3><small>If this stays here, check the room code and that the TV screen is open.</small><div class="row"><button class="sec" onclick="leave()">Change name or room code</button></div>';return}
- let h=`<div class="bar"><b>${E(p.name)}</b><span>💰 ${p.chips}</span><span>🛟 ${p.lives}</span></div>${(()=>{if(S.ph=='lobby'||!S.game)return'';let k=S.pl.indexOf(p),r=[];if(k==S.dealer)r.push('<span class="bdg">Dealer</span>');if(k==S.sb)r.push('<span class="bdg sb">Small blind '+S.blinds.split('/')[0]+'</span>');if(k==S.bb)r.push('<span class="bdg bb">Big blind '+S.blinds.split('/')[1]+'</span>');return '<div class="mu" style="margin:6px 0"><small>Blinds '+S.blinds+'</small> '+r.join(' ')+'</div>'})()}<div class="msg">${E(S.msg)}</div>${S.v!==VER?'<div class="msg" style="border-color:var(--rd)">⚠ Your phone and the TV run different versions. Reload this page, and reload the TV page too.</div>':''}${nt?`<div class="msg" style="border-color:var(--rd)">${E(nt)}</div>`:''}`;
+ let h=`<div class="bar"><b>${E(p.name)}</b><span>💰 ${p.chips}</span><span>🛟 ${p.lives}</span></div>${(()=>{if(S.ph=='lobby'||!S.game)return'';let k=S.pl.indexOf(p),r=[];if(k==S.dealer)r.push('<span class="bdg">Dealer</span>');if(k==S.sb)r.push('<span class="bdg sb">Small blind '+S.blinds.split('/')[0]+'</span>');if(k==S.bb)r.push('<span class="bdg bb">Big blind '+S.blinds.split('/')[1]+'</span>');return '<div class="mu" style="margin:6px 0"><small>Blinds '+S.blinds+'</small> '+r.join(' ')+'</div>'})()}<div class="msg">${msgHtml(S)}</div>${S.v!==VER?'<div class="msg" style="border-color:var(--rd)">⚠ Your phone and the TV run different versions. Reload this page, and reload the TV page too.</div>':''}${nt?`<div class="msg" style="border-color:var(--rd)">${E(nt)}</div>`:''}`;
  if(S.ph=='lobby'){let d=S.pl[S.nd],me=d&&d.id==id;h+=`<p>You’re in! At the table: ${S.pl.map(x=>E(x.name)).join(', ')}. You need at least 2 players.</p>`+(me&&dealKey!=S.ph+':'+S.game?`<div class="row"><button onclick="tap('deal')">🃏 Deal the first hand</button></div>`:me?'':`<div class="turn mu">${E(d?d.name:'')} deals the first hand.</div>`)}
  else{h+=S.ph=='shuffle'?deckAnim()+'<div class="turn mu" style="text-align:center">🔀 Shuffling the deck…</div>':`<div class="tbl">Pot <b>${S.pot}</b><br>${S.board.map(cd).join('')||'<small>no shared cards yet</small>'}</div>`;
   h+=`<div class="big" style="text-align:center">${p.out||S.ph=='shuffle'?'':Hh&&!p.wait?Hh.map(cd).join(''):'<small>You joined mid-hand. You’ll get cards in the next hand.</small>'}</div>`;
