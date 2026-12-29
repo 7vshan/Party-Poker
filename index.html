@@ -20,14 +20,23 @@ input{font:inherit;padding:.7em;border-radius:10px;border:1px solid var(--bd);wi
 .coach{background:var(--cd);border:2px solid var(--ac);border-radius:12px;padding:10px 12px;margin:10px 0}
 .seats{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}.seat{background:var(--cd);border:1px solid var(--bd);border-radius:12px;padding:8px 10px}
 .seat.turn{border:3px solid var(--ac)}.seat.out{opacity:.45}.join{text-align:center;margin:12px 0;word-break:break-all}
-.tvh{display:flex;justify-content:space-between;align-items:center}.tvh button{flex:0}details{margin:10px 0;color:var(--mu)}small{color:var(--mu)}
+.tvh{display:flex;justify-content:space-between;align-items:center}.tvh button{flex:0}details{margin:10px 0;color:var(--mu)}.rk{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin:8px 0;color:var(--fg)}.rr{background:var(--cd);border:1px solid var(--bd);border-radius:10px;padding:6px 10px}.rr small{display:block}.rr .cd{font-size:.85em;min-width:1.5em}ol{padding-left:1.2em;margin:6px 0}small{color:var(--mu)}
 </style><script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script></head><body><div id="app"></div>
 <script>
 const $=s=>document.querySelector(s),app=$('#app'),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const RK='23456789TJQKA',SU='♣♦♥♠',CAT=['High card','One pair','Two pair','Three of a kind','Straight','Flush','Full house','Four of a kind','Straight flush'];
 const cd=c=>{let s=c/13|0,r=RK[c%13];return `<span class="cd${s==1||s==2?' r':''}">${r=='T'?10:r}${SU[s]}</span>`},bk='<span class="cd bk">♠♠</span>';
 const RND=a=>a[Math.random()*a.length|0];
-let rk=0;const rules=()=>`<details${rk?' open':''} ontoggle="rk=this.open"><summary>Hand rankings (best to worst)</summary>Straight flush · Four of a kind · Full house · Flush · Straight · Three of a kind · Two pair · One pair · High card.<br>Everyone gets 2 private cards; 5 shared cards come out in 3 steps (flop, turn, river). Your best 5 of 7 cards wins.</details>`;
+const K=(r,u)=>RK.indexOf(r)+13*u,RANKS=[['Straight flush','Five in a row, all the same suit',['5','6','7','8','9'].map(r=>K(r,3))],
+ ['Four of a kind','Four cards of the same rank',[K('K',0),K('K',1),K('K',2),K('K',3),K('3',3)]],
+ ['Full house','Three of a kind plus a pair',[K('Q',0),K('Q',1),K('Q',2),K('7',3),K('7',0)]],
+ ['Flush','Any five cards of the same suit',[K('A',2),K('J',2),K('8',2),K('6',2),K('3',2)]],
+ ['Straight','Five in a row, any suits',[K('5',0),K('6',1),K('7',2),K('8',3),K('9',0)]],
+ ['Three of a kind','Three cards of the same rank',[K('9',0),K('9',1),K('9',2),K('K',3),K('4',0)]],
+ ['Two pair','Two different pairs',[K('J',0),K('J',1),K('4',2),K('4',3),K('A',0)]],
+ ['One pair','Two cards of the same rank',[K('T',0),K('T',1),K('A',2),K('7',3),K('3',0)]],
+ ['High card','No match: the highest card counts',[K('A',0),K('J',1),K('8',2),K('5',3),K('2',0)]]];
+let rk=0;const rules=()=>`<details${rk?' open':''} ontoggle="rk=this.open"><summary>Hand rankings (best to worst)</summary><div class="rk">${RANKS.map((r,i)=>`<div class="rr"><b>${i+1}. ${r[0]}</b><small>${r[1]}</small><div>${r[2].map(cd).join('')}</div></div>`).join('')}</div><small>Everyone gets 2 private cards. 5 shared cards come out in 3 steps (flop, turn, river). Your best 5 of the 7 cards wins.</small></details>`;
 let room=null,peer=null,conn=null,conns=[],hostCode='',joinCode='',link=false,wt=0,mode='phone',S=null,Hh=null,joined=false,myName='',adv=null,usedTk=-1,voice=false,T;
 let id=Math.random().toString(36).slice(2,10);try{id=sessionStorage.pid||(sessionStorage.pid=id)}catch(e){}
 // ---------- poker engine ----------
@@ -59,58 +68,61 @@ function mkPeer(){hostCode=[...Array(4)].map(()=>'ABCDEFGHJKMNPQRSTUVWXYZ'[Math.
  peer.on('open',()=>tv());peer.on('connection',c=>{conns.push(c);c.on('data',rx);c.on('close',()=>{conns=conns.filter(x=>x!=c)});c.on('open',()=>{pub();room.emit('hands',H)})})}
 // ---------- host (TV) ----------
 let G={ph:'lobby',game:0,pl:[],board:[],pot:0,cur:-1,bet:0,dealer:-1,st:0,msg:'Waiting for players to join…',log:[],rev:null,tk:0},deck=[],H={};
-const L={deal:['Shuffle up and deal! May the odds be ever in your favor.','Cards are out. Poker faces on, everybody!','New hand, new dreams. Let’s go!'],
- fold:['{n} folds. Live to bluff another day.','{n} tosses the cards. Wise… or scared?','{n} is out. The muck welcomes another one.'],
- chk:['{n} checks. Suspiciously calm.','{n} taps the table. Nothing to see here… or is there?'],
- call:['{n} calls {x}. Just here for the showdown.','{n} calls {x}. Let’s see what you’ve got!'],
- rai:['{n} raises to {x}! Somebody’s feeling spicy.','{n} bumps it to {x}! Bold move, my friend.','Raise to {x} from {n}! Who has the nerve?'],
- all:['{n} shoves ALL IN! Pulses are racing!','ALL IN from {n}! This is why we came to the party!']};
 function sayT(t){G.msg=t;G.log.unshift(t);G.log.length=Math.min(G.log.length,5);if(voice&&mode=='tv'&&window.speechSynthesis){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(t))}}
-const say=(k,n,x)=>sayT(RND(L[k]).replace('{n}',n).replace('{x}',x));
-const snap=()=>({ph:G.ph,game:G.game,board:G.board,pot:G.pot,cur:G.cur,bet:G.bet,st:G.st,msg:G.msg,log:G.log,rev:G.rev,tk:G.tk,dealer:G.dealer,
- pl:G.pl.map(p=>({id:p.id,name:p.name,chips:p.chips,lives:p.lives,bet:p.bet,folded:p.folded,allin:p.allin,wait:p.wait}))});
+const nx=i=>{let n=G.pl.length,c=i;for(let k=0;k<n;k++){c=(c+1)%n;if(!G.pl[c].out)return c}return i};
+const nxtMsg=()=>{let p=G.pl[G.cur];if(p){G.msg+=` Next: ${p.name}.`;G.log[0]=G.msg}};
+const snap=()=>({ph:G.ph,game:G.game,board:G.board,pot:G.pot,cur:G.cur,bet:G.bet,st:G.st,msg:G.msg,log:G.log,rev:G.rev,tk:G.tk,dealer:G.dealer,nd:G.pl.length?nx(G.dealer):0,
+ pl:G.pl.map(p=>({id:p.id,name:p.name,chips:p.chips,lives:p.lives,bet:p.bet,folded:p.folded,allin:p.allin,wait:p.wait,out:p.out}))});
 function pub(){S=snap();tv();room&&room.emit('st',S)}
 function post(i,a){let p=G.pl[i];a=Math.min(a,p.chips);p.chips-=a;p.bet+=a;p.tot+=a;G.pot+=a;if(!p.chips)p.allin=true}
 function nextActor(from){let n=G.pl.length,c=from;for(let k=0;k<n;k++){c=(c+1)%n;let q=G.pl[c];if(!q.folded&&!q.allin&&!(q.acted&&q.bet==G.bet))return c}return -1}
-function startHand(){clearTimeout(T);G.pl.forEach(p=>{p.wait=false;if(p.chips<=0)p.chips=1000});
- if(G.pl.length<2){G.ph='lobby';sayT('I need at least 2 players to deal!');return pub()}
+function startHand(){G.pl.forEach(p=>{p.wait=false;p.out=p.out||p.chips<=0});let ps=G.pl.filter(p=>!p.out);
+ if(ps.length<2){if(G.game>0&&ps.length==1){G.ph='over';G.cur=-1;sayT(`${ps[0].name} wins the whole game with ${ps[0].chips} chips.`)}else{G.ph='lobby';sayT('Need at least 2 players to deal.')}return pub()}
  G.game++;G.ph='play';G.st=0;G.board=[];G.pot=0;G.rev=null;H={};deck=[...Array(52).keys()];
  for(let i=51;i>0;i--){let j=Math.random()*(i+1)|0;[deck[i],deck[j]]=[deck[j],deck[i]]}
- G.dealer=(G.dealer+1)%G.pl.length;G.pl.forEach(p=>{p.folded=false;p.allin=false;p.bet=0;p.tot=0;p.acted=false;H[p.id]=[deck.pop(),deck.pop()]});
- let n=G.pl.length,sb=n==2?G.dealer:(G.dealer+1)%n,bb=(sb+1)%n;post(sb,10);post(bb,20);G.bet=20;G.cur=nextActor(bb);G.tk++;
- sayT(`Game ${G.game}${G.game<=3?' (trial: coaches on!)':''}. ${G.pl[G.dealer].name} has the button. `+RND(L.deal));pub();room&&room.emit('hands',H)}
+ G.dealer=nx(G.dealer);G.pl.forEach(p=>{p.bet=0;p.tot=0;p.allin=false;p.acted=!!p.out;p.folded=!!p.out;if(!p.out)H[p.id]=[deck.pop(),deck.pop()]});
+ let sb=ps.length==2?G.dealer:nx(G.dealer),bb=nx(sb);post(sb,10);post(bb,20);G.bet=20;G.cur=nextActor(bb);G.tk++;
+ sayT(`Game ${G.game}${G.game<=3?' (trial, coach on)':''}. ${G.pl[G.dealer].name} deals. ${G.pl[sb].name} posts 10, ${G.pl[bb].name} posts 20.`);
+ if(G.cur<0){pub();room&&room.emit('hands',H);return void setTimeout(()=>G.ph=='play'&&street(),1500)}
+ nxtMsg();pub();room&&room.emit('hands',H)}
+function newGame(){G.pl.forEach(p=>{p.chips=1000;p.out=false;p.lives=3});G.game=0;G.dealer=-1;startHand()}
 function act(i,t,x){let p=G.pl[i],tc=G.bet-p.bet,mx=p.bet+p.chips;
- if(t=='f'){p.folded=true;say('fold',p.name)}
+ if(t=='f'){p.folded=true;sayT(`${p.name} folds.`)}
  else{let to=t=='r'?Math.min(Math.max(x|0,G.bet+20),mx):0;
-  if(t=='r'&&to>G.bet){post(i,to-p.bet);G.bet=Math.max(G.bet,p.bet);G.pl.forEach(q=>{if(q!=p&&!q.folded&&!q.allin)q.acted=false});say(p.allin?'all':'rai',p.name,p.bet)}
-  else{let c=Math.min(tc,p.chips);post(i,tc);c?say(p.allin?'all':'call',p.name,c):say('chk',p.name)}}
+  if(t=='r'&&to>G.bet){post(i,to-p.bet);G.bet=Math.max(G.bet,p.bet);G.pl.forEach(q=>{if(q!=p&&!q.folded&&!q.allin)q.acted=false});sayT(p.allin?`${p.name} is all in for ${p.bet}.`:`${p.name} raises to ${p.bet}.`)}
+  else{let c=Math.min(tc,p.chips);post(i,tc);sayT(c?(p.allin?`${p.name} calls ${c} and is all in.`:`${p.name} calls ${c}.`):`${p.name} checks.`)}}
  p.acted=true;adv_()}
 function adv_(){let al=G.pl.filter(p=>!p.folded);if(al.length==1)return finish(false);
- if(al.filter(p=>!p.allin).every(p=>p.acted&&p.bet==G.bet))return street();G.cur=nextActor(G.cur);G.tk++;pub()}
+ if(al.filter(p=>!p.allin).every(p=>p.acted&&p.bet==G.bet))return street();G.cur=nextActor(G.cur);G.tk++;nxtMsg();pub()}
 function street(){G.pl.forEach(p=>{p.bet=0;p.acted=false});G.bet=0;if(G.st==3)return finish(true);
- G.st++;for(let k=G.st==1?3:1;k--;)G.board.push(deck.pop());sayT(['','And the flop hits the felt! Who did it help?','The turn card arrives. Tension rising…','The river! Last card, last hope.'][G.st]);G.tk++;
+ G.st++;for(let k=G.st==1?3:1;k--;)G.board.push(deck.pop());sayT(['','Flop dealt.','Turn dealt.','River dealt.'][G.st]);G.tk++;
  let able=G.pl.filter(p=>!p.folded&&!p.allin);if(able.length<2){G.cur=-1;pub();return void setTimeout(()=>G.ph=='play'&&street(),2500)}
- G.cur=nextActor(G.dealer);pub()}
+ G.cur=nextActor(G.dealer);nxtMsg();pub()}
 function finish(sd){G.ph='show';G.cur=-1;G.tk++;let al=G.pl.filter(p=>!p.folded),won={},top=0;
  if(!sd){al[0].chips+=G.pot;won[al[0].name]=G.pot}
  else{G.rev={};al.forEach(p=>{p.s=best(H[p.id].concat(G.board));top=Math.max(top,p.s);G.rev[p.id]={c:H[p.id],h:CAT[p.s/1e6|0]}});
   let lv=[...new Set(G.pl.filter(p=>p.tot).map(p=>p.tot))].sort((a,b)=>a-b),pv=0;
   lv.forEach(l=>{let amt=G.pl.reduce((a,p)=>a+Math.min(p.tot,l)-Math.min(p.tot,pv),0),el=al.filter(p=>p.tot>=l);pv=l;if(!el.length)el=al;
    let m=Math.max(...el.map(p=>p.s)),w=el.filter(p=>p.s==m),sh=amt/w.length|0;w.forEach((p,i)=>{let g=sh+(i?0:amt-sh*w.length);p.chips+=g;won[p.name]=(won[p.name]||0)+g})})}
- let ws=Object.keys(won).map(n=>`${n} (+${won[n]})`).join(' & ');
- sayT(sd?`${ws} wins with ${CAT[top/1e6|0]}! ${RND(['What a showdown!','The table is in shambles.','Somebody call the poker police!'])}`:`${ws} takes it — everyone else folded! Pure confidence.`);
- pub();T=setTimeout(startHand,12000)}
-async function host(){mode='tv';document.body.classList.add('tv');S=snap();tv();mkPeer();
+ let bu=G.pl.filter(p=>p.chips<=0&&!p.out).map(p=>p.name);G.pl.forEach(p=>{if(p.chips<=0)p.out=true});
+ let ws=Object.keys(won).map(n=>`${n} (+${won[n]})`).join(' & '),m=sd?`${ws} wins with ${CAT[top/1e6|0]}.`:`${ws} wins. Everyone else folded.`;
+ if(bu.length)m+=` ${bu.join(', ')} out of chips.`;let left=G.pl.filter(p=>!p.out);
+ if(left.length<2){G.ph='over';m+=` ${left[0].name} wins the whole game with ${left[0].chips} chips.`}else m+=` ${G.pl[nx(G.dealer)].name} deals next.`;
+ sayT(m);pub()}
+async function host(){mode='tv';rk=1;document.body.classList.add('tv');S=snap();tv();mkPeer();
  setInterval(()=>{pub();room.emit('hands',H)},3000);
  room.on('join',m=>{let d=m.data||{},i=String(d.id||'').slice(0,12),n=String(d.name||'Player').slice(0,14);if(!i)return;let p=G.pl.find(x=>x.id==i);
-  if(p)p.name=n;else if(G.pl.length<8){G.pl.push({id:i,name:n,chips:1000,lives:3,bet:0,tot:0,folded:true,allin:false,acted:true,wait:G.ph=='play'});sayT(`${n} joins the table. Welcome, fresh chips!`)}pub();room.emit('hands',H)});
- room.on('act',m=>{let d=m.data||{},p=G.pl[G.cur];if(G.ph!='play'||!p||p.id!=d.id||!'fcr'.includes(d.t))return;act(G.cur,d.t,d.x)});
+  if(p)p.name=n;else if(G.pl.length<8){G.pl.push({id:i,name:n,chips:1000,lives:3,bet:0,tot:0,folded:true,allin:false,acted:true,wait:G.ph=='play'});sayT(`${n} joined.`)}pub();room.emit('hands',H)});
+ room.on('deal',m=>{let d=m.data||{};if(G.ph!='show')return;let p=G.pl[nx(G.dealer)];if(p&&p.id==d.id)startHand()});room.on('act',m=>{let d=m.data||{},p=G.pl[G.cur];if(G.ph!='play'||!p||p.id!=d.id||!'fcr'.includes(d.t))return;act(G.cur,d.t,d.x)});
  room.on('life',m=>{let p=G.pl.find(x=>x.id==(m.data||{}).id);if(p&&G.ph=='play'&&G.game>3&&p.lives>0&&p.lt!=G.tk){p.lt=G.tk;p.lives--;pub()}})}
-function tv(){let g=S,h=`<div class="tvh"><b>♠ Party Poker</b><span>Room <b>${hostCode||'…'}</b> · Game ${g.game||'–'}${g.game&&g.game<=3?' · TRIAL, coach on':''}</span><button class="sec" onclick="vt()">${voice?'🔊':'🔇'} Dealer voice</button></div><div class="say">🎙️ ${E(g.msg)}</div>`;
+function tv(){let g=S,h=`<div class="tvh"><b>♠ Party Poker</b><span>Room <b>${hostCode||'…'}</b> · Game ${g.game||'–'}${g.game&&g.game<=3?' · TRIAL, coach on':''}</span><button class="sec" onclick="vt()">${voice?'🔊':'🔇'} Read actions aloud</button></div><div class="say">${E(g.msg)}</div>`;
  if(g.ph=='lobby')h+=`<div class="join">Open this link on your phone:<br><b>${E(location.href.split('#')[0])}</b><br>Room code: <b style="font-size:2em;letter-spacing:.2em">${hostCode||'…'}</b></div>`;
+ if(g.ph=='lobby')h+=`<div class="seat" style="margin:8px 0"><b>📱 Set up your phone before playing</b><ol style="font-size:.85em"><li>Join the same Wi-Fi as this screen.</li><li>Open the link in Safari or Chrome, not inside WhatsApp or another app.</li><li>iPhone: Settings → Display &amp; Brightness → Auto-Lock → Never.<br>Android: Settings → Display → Screen timeout → longest.</li><li>Turn off Low Power Mode (iPhone) or Battery Saver (Android).</li><li>Type your name and the room code shown above, then tap Join.</li><li>Keep the page open and the screen on during the game.</li></ol></div>`;
  h+=`<div class="tbl">Pot <b>${g.pot}</b> &nbsp; ${g.board.map(cd).join('')}</div><div class="seats">`+g.pl.map((p,i)=>{let r=g.rev&&g.rev[p.id],c=r?r.c.map(cd).join('')+` <small>${r.h}</small>`:g.ph=='play'&&!p.folded&&!p.wait?bk+bk:'';
-  return `<div class="seat${g.cur==i&&g.ph=='play'?' turn':''}${g.ph!='lobby'&&p.folded&&!r?' out':''}"><b>${i==g.dealer?'Ⓓ ':''}${E(p.name)}</b><br>💰 ${p.chips}${p.bet?' · bet '+p.bet:''}${p.allin?' · ALL-IN':''}<br>${c}</div>`}).join('')+'</div>';
- if(g.ph!='play')h+=`<div class="row" style="margin-top:12px"><button onclick="startHand()">${g.ph=='lobby'?'Deal the first hand':'Next hand now'}</button></div>`;
+  return `<div class="seat${g.cur==i&&g.ph=='play'?' turn':''}${p.out||g.ph!='lobby'&&p.folded&&!r?' out':''}"><b>${i==g.dealer?'Ⓓ ':''}${E(p.name)}</b><br>💰 ${p.chips}${p.out?' · OUT':''}${p.bet?' · bet '+p.bet:''}${p.allin?' · ALL-IN':''}<br>${c}</div>`}).join('')+'</div>';
+ if(g.ph=='lobby')h+=`<div class="row" style="margin-top:12px"><button onclick="startHand()">Deal the first hand</button></div>`;
+ else if(g.ph=='show')h+=`<div class="row" style="margin-top:12px"><button class="sec" onclick="startHand()">Deal next hand (host backup)</button></div>`;
+ else if(g.ph=='over')h+=`<div class="row" style="margin-top:12px"><button onclick="newGame()">New game (everyone back to 1000)</button></div>`;
  app.innerHTML=h+rules()}
 function vt(){voice=!voice;if(voice)sayT(G.msg);tv()}
 // ---------- phone ----------
@@ -122,10 +134,10 @@ function ph(){if(mode!='phone')return;
  if(!room){app.innerHTML='<h2>♠ Party Poker</h2><p>Connecting… this game needs live access on claude.ai. If this stays here, open the link while signed in.</p>';return}
  if(!joined){if(!$('#nm'))app.innerHTML=`<h2>♠ Party Poker</h2><p>New to poker? No problem. The coach teaches you as you play.</p><input id="nm" maxlength="14" placeholder="Your name"><input id="cd" maxlength="4" placeholder="Room code shown on the TV" value="${/^#[A-Za-z]{4}$/.test(location.hash)?location.hash.slice(1).toUpperCase():''}" style="margin-top:8px;text-transform:uppercase"><div class="row"><button onclick="joinGo()">Join the table</button></div><div class="row"><button class="sec" onclick="host()">📺 Use this screen as the TV table</button></div>${rules()}`;return}
  let p=S&&S.pl.find(x=>x.id==id);if(!p){app.innerHTML='<h3>Joining the table…</h3><small>If this stays here, check the room code and that the TV screen is open.</small><div class="row"><button class="sec" onclick="leave()">Change name or room code</button></div>';return}
- let h=`<div class="bar"><b>${E(p.name)}</b><span>💰 ${p.chips}</span><span>🛟 ${p.lives}</span></div><div class="msg">🎙️ ${E(S.msg)}</div>`;
+ let h=`<div class="bar"><b>${E(p.name)}</b><span>💰 ${p.chips}</span><span>🛟 ${p.lives}</span></div><div class="msg">${E(S.msg)}</div>`;
  if(S.ph=='lobby')h+='<p>You’re in! Waiting for the host to deal.</p>';
  else{h+=`<div class="tbl">Pot <b>${S.pot}</b><br>${S.board.map(cd).join('')||'<small>no shared cards yet</small>'}</div>`;
-  h+=`<div class="big" style="text-align:center">${Hh&&!p.wait?Hh.map(cd).join(''):'<small>You joined mid-hand. You’ll get cards in the next hand.</small>'}</div>`;
+  h+=`<div class="big" style="text-align:center">${p.out?'':Hh&&!p.wait?Hh.map(cd).join(''):'<small>You joined mid-hand. You’ll get cards in the next hand.</small>'}</div>`;
   let my=S.ph=='play'&&S.pl[S.cur]&&S.pl[S.cur].id==id;
   if(my&&Hh){let tc=Math.min(S.bet-p.bet,p.chips),mx=p.bet+p.chips,r1=Math.min(S.bet+20,mx),r2=Math.min(Math.max(r1,S.bet+S.pot),mx);
    h+=`<div class="turn">Your turn! ${tc?'It costs '+tc+' to stay in.':'Nobody has bet yet.'}</div><div class="row"><button class="dn" onclick="go('f')">Fold</button><button onclick="go('c')">${tc?'Call '+tc:'Check'}</button></div>`;
@@ -133,6 +145,8 @@ function ph(){if(mode!='phone')return;
    if(S.game<=3||usedTk==S.tk){if(!adv||adv.tk!=S.tk)adv={tk:S.tk,h:coach(p)};h+=`<div class="coach">🎓 ${adv.h}${S.game<=3?`<br><small>Trial game ${S.game} of 3: coach is free. Then you get 3 lifelines.</small>`:''}</div>`}
    else h+=p.lives>0?`<div class="row"><button class="sec" onclick="life()">🛟 Use a lifeline (${p.lives} left)</button></div>`:'<p><small>No lifelines left. You’re on your own!</small></p>'}
   else if(S.ph=='play')h+=`<div class="turn mu">Waiting for ${E((S.pl[S.cur]||{}).name||'the dealer')}…</div>`;
+  if(p.out&&S.ph!='over')h+='<p class="turn">You’re out of chips. Watch the rest of the game.</p>';
+  if(S.ph=='show'){let d=S.pl[S.nd];h+=d&&d.id==id?`<div class="row"><button onclick="room.emit('deal',{id})">🃏 Deal the next hand</button></div>`:`<div class="turn mu">${E(d?d.name:'')} deals the next hand.</div>`}
   if(S.rev)h+='<div>'+S.pl.filter(x=>S.rev[x.id]).map(x=>`<div>${E(x.name)}: ${S.rev[x.id].c.map(cd).join('')} <small>${S.rev[x.id].h}</small></div>`).join('')+'</div>';
   h+='<small>'+S.pl.map(x=>`${E(x.name)} ${x.chips}${x.folded&&S.ph=='play'?' (folded)':''}`).join(' · ')+'</small>'}
  app.innerHTML=h+rules()}
