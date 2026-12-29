@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>Party Poker Coach</title>
+<html lang="en"><head><meta charset="utf-8"><title>Party Poker</title>
 <meta name="claude:search" content="Party Texas Hold’em poker for groups: everyone plays on their own phone while one screen shows the table on a TV. A coach explains the best play for the first three games, then each player gets three lifelines. A funny dealer gives live commentary. Like a poker night trainer or party card game.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
@@ -24,7 +24,7 @@ input{font:inherit;padding:.7em;border-radius:10px;border:1px solid var(--bd);wi
 </style><script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script></head><body><div id="app"></div>
 <script>
 const $=s=>document.querySelector(s),app=$('#app'),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const VER='v20',RK='23456789TJQKA',SU='♣♦♥♠',CATHI=['हाई कार्ड','वन पेयर','टू पेयर','थ्री ऑफ़ अ काइंड','स्ट्रेट','फ़्लश','फ़ुल हाउस','फ़ोर ऑफ़ अ काइंड','स्ट्रेट फ़्लश'],CAT=['High card','One pair','Two pair','Three of a kind','Straight','Flush','Full house','Four of a kind','Straight flush'];
+const VER='v21',RK='23456789TJQKA',SU='♣♦♥♠',CATHI=['हाई कार्ड','वन पेयर','टू पेयर','थ्री ऑफ़ अ काइंड','स्ट्रेट','फ़्लश','फ़ुल हाउस','फ़ोर ऑफ़ अ काइंड','स्ट्रेट फ़्लश'],CAT=['High card','One pair','Two pair','Three of a kind','Straight','Flush','Full house','Four of a kind','Straight flush'];
 const cd=c=>{let s=c/13|0,r=RK[c%13];return `<span class="cd${s==1||s==2?' r':''}">${r=='T'?10:r}${SU[s]}</span>`},bk='<span class="cd bk">♠♠</span>';
 const RND=a=>a[Math.random()*a.length|0];
 const deckAnim=()=>'<div class="deck">'+[0,1,2,3,4,5,6].map(k=>`<i style="animation-delay:${k*.07}s;top:${k*2}px;animation-direction:${k%2?'alternate-reverse':'alternate'}"></i>`).join('')+'</div>';
