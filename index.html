@@ -3,7 +3,7 @@
 <meta name="claude:search" content="Party Texas Hold’em poker for groups: everyone plays on their own phone while one screen shows the table on a TV. A coach explains the best play for the first three games, then each player gets three lifelines. A funny dealer gives live commentary. Like a poker night trainer or party card game.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-:root{--bg:#f4efe4;--fg:#18261e;--cd:#fff;--ac:#0e7a49;--on:#fff;--mu:#66726a;--rd:#c4352b;--bd:#d9d2c2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#f7edc8;--fg:#18261e;--cd:#fff;--ac:#0e7a49;--on:#fff;--mu:#66726a;--rd:#c4352b;--bd:#d9d2c2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1812;--fg:#e9f0ea;--cd:#1a2a20;--ac:#3fd08f;--on:#04130b;--mu:#9aaba1;--rd:#ff7266;--bd:#2c4033}}
 :root[data-theme=dark]{--bg:#0f1812;--fg:#e9f0ea;--cd:#1a2a20;--ac:#3fd08f;--on:#04130b;--mu:#9aaba1;--rd:#ff7266;--bd:#2c4033}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.4 system-ui,sans-serif}
@@ -21,10 +21,48 @@ input{font:inherit;padding:.7em;border-radius:10px;border:1px solid var(--bd);wi
 .seats{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}.seat{background:var(--cd);border:1px solid var(--bd);border-radius:12px;padding:8px 10px}
 .seat.turn{border:3px solid var(--ac)}.seat.out{opacity:.45}.join{text-align:center;margin:12px 0;word-break:break-all}
 .tvh{display:flex;justify-content:space-between;align-items:center}.tvh button{flex:0}details{margin:10px 0;color:var(--mu)}.rk{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin:8px 0;color:var(--fg)}.rr{background:var(--cd);border:1px solid var(--bd);border-radius:10px;padding:6px 10px}.rr small{display:block}.rr .cd{font-size:.85em;min-width:1.5em}ol{padding-left:1.2em;margin:6px 0}small{color:var(--mu)}
+
+/* ---- Black & gold ---- */
+input[type=range]{accent-color:#d4af37}
+:root:root:root{--bg:#0b0b0b;--fg:#f3ead2;--cd:#17150f;--ac:#d4af37;--on:#14110a;--mu:#a89b72;--rd:#ff6b5e;--bd:#3a3220}
+body{background:#0b0b0b}
+button{background:linear-gradient(135deg,#f6dc8b 0%,#d4af37 55%,#b8891c 100%);color:#14110a}
+button.sec{background:transparent;color:#e8c766;border:1px solid rgba(212,175,55,.55)}button.dn{background:#c4352b;color:#fff}
+.msg,.say{border-left-color:#d4af37}.coach{border-color:#d4af37}
+.cd.bk{background:repeating-linear-gradient(45deg,#141414,#141414 4px,#3b2f0e 4px,#3b2f0e 8px);border:1px solid #d4af37;color:transparent}
+.deck i{background:repeating-linear-gradient(45deg,#141414,#141414 4px,#3b2f0e 4px,#3b2f0e 8px);border:2px solid #d4af37}
+.bdg{background:linear-gradient(135deg,#f6dc8b,#c9a227);color:#14110a}.bdg.sb{background:linear-gradient(135deg,#f1f1f1,#a9a9a9)}.bdg.bb{background:linear-gradient(135deg,#e7a46a,#a4602b)}
+.gold{background:linear-gradient(135deg,#fff1b8 0%,#e8c766 28%,#b8891c 62%,#f6dc8b 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+body.tv{--bg:#0b0b0b;--fg:#f3ead2;--cd:#17150f;--ac:#d4af37;--on:#14110a;--mu:#a89b72;--rd:#ff6b5e;--bd:#3a3220;background:radial-gradient(ellipse at 50% 26%,#221b09 0%,#0a0a0a 62%,#050505 100%);color:#f3ead2;font-size:18px}
+body.tv #app{max-width:none;margin:0;height:100vh;display:flex;flex-direction:column;padding:10px 24px 8px;box-sizing:border-box;overflow:hidden}
+.tb{display:flex;align-items:center;justify-content:space-between;gap:14px;color:#a89b72;font-size:.85rem;letter-spacing:.05em}
+.tb .brand{font-weight:800;font-size:1.05rem;letter-spacing:.16em;background:linear-gradient(135deg,#fff1b8 0%,#e8c766 28%,#b8891c 62%,#f6dc8b 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tb .meta span{margin:0 10px}.tb .meta b{color:#e8c766}
+.tb .ctl{display:flex;align-items:center;gap:6px}
+.ib{background:rgba(212,175,55,.08);border:1px solid rgba(212,175,55,.5);color:#e8c766;border-radius:10px;padding:.3em .65em;font-size:1rem;margin:0;flex:0}
+.tg{display:inline-flex;border:1px solid rgba(212,175,55,.55);border-radius:999px;overflow:hidden;cursor:pointer;margin-right:6px}
+.tg b{padding:.28em .85em;font-size:.85rem;color:#a89b72;font-weight:700}.tg b.on{background:linear-gradient(135deg,#f6dc8b,#d4af37 60%,#b8891c);color:#14110a}
+.tw{flex:1;min-height:0;position:relative;margin:6px 0}
+.rim{position:absolute;inset:9% 5%;border-radius:50%;background:radial-gradient(ellipse at 50% 38%,#232323 0%,#0d0d0d 70%,#050505 100%);border:7px solid #c9a227;box-shadow:inset 0 0 0 2px #f6dc8b,0 0 0 3px #4a3a0e,inset 0 0 70px rgba(0,0,0,.85),0 0 46px rgba(212,175,55,.2),0 12px 30px rgba(0,0,0,.7)}
+.ctr{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;color:#f3ead2;z-index:1;width:46%}
+.pot{display:inline-block;background:rgba(0,0,0,.55);border:1px solid rgba(212,175,55,.6);border-radius:999px;padding:.2em 1.1em;font-size:1rem;margin-bottom:8px;color:#f3ead2}.pot b{color:#e8c766}
+body.tv .bd .cd{font-size:clamp(1.7rem,5.2vh,3.2rem);margin:3px;box-shadow:0 2px 10px rgba(0,0,0,.7)}
+.jn{font-size:.95rem;color:#a89b72}.jn b{color:#f3ead2}
+.rc{font-size:clamp(2.6rem,9vh,5rem);font-weight:800;letter-spacing:.25em;margin:4px 0 0 .25em;background:linear-gradient(135deg,#fff1b8 0%,#e8c766 28%,#b8891c 62%,#f6dc8b 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.st{position:absolute;transform:translate(-50%,-50%);min-width:130px;text-align:center;background:linear-gradient(180deg,#191919,#0a0a0a);border:1px solid rgba(212,175,55,.5);border-radius:14px;padding:5px 12px 6px;z-index:2;color:#f3ead2;transition:opacity .3s,box-shadow .3s}
+.st .sn{font-weight:700;font-size:1rem;white-space:nowrap}.st .sc{color:#e8c766;font-size:.95rem}.st .sc i{font-style:normal;font-size:.7rem;color:#a89b72;letter-spacing:.08em;margin-left:4px}
+.st .sk{min-height:.2em}body.tv .st .cd{font-size:clamp(1.05rem,3vh,1.8rem);min-width:1.6em;margin:2px 1px}
+.st .hn{font-size:.72rem;color:#e8c766;margin-top:1px}
+.st .bt{position:absolute;left:50%;bottom:-13px;transform:translateX(-50%);background:linear-gradient(135deg,#f6dc8b,#c9a227);color:#14110a;font-weight:800;font-size:.72rem;border-radius:999px;padding:.05em .7em;white-space:nowrap}
+.st.turn{border-color:#f6dc8b;box-shadow:0 0 0 2px #d4af37,0 0 26px rgba(212,175,55,.7)}.st.out{opacity:.38}
+.cap{text-align:center;font-size:clamp(1.05rem,2.7vh,1.6rem);color:#f3ead2;padding:6px 0 2px;min-height:2.4em;line-height:1.35}.cap.hi{font-size:clamp(1.15rem,3vh,1.8rem)}
+.chk{text-align:center;font-size:.78rem;color:#a89b72;padding:2px 0}.chk b{color:#e8c766}
+.ac{text-align:center}.gh{background:transparent;color:#e8c766;border:1px solid rgba(212,175,55,.55);border-radius:999px;padding:.3em 1.2em;font-size:.85rem;flex:0;margin:2px}
+.ver{position:fixed;right:10px;bottom:4px;font-size:.6rem;color:#6f6440}
 </style><script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script></head><body><div id="app"></div>
 <script>
 const $=s=>document.querySelector(s),app=$('#app'),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const VER='v21',RK='23456789TJQKA',SU='♣♦♥♠',CATHI=['हाई कार्ड','वन पेयर','टू पेयर','थ्री ऑफ़ अ काइंड','स्ट्रेट','फ़्लश','फ़ुल हाउस','फ़ोर ऑफ़ अ काइंड','स्ट्रेट फ़्लश'],CAT=['High card','One pair','Two pair','Three of a kind','Straight','Flush','Full house','Four of a kind','Straight flush'];
+const VER='v24',RK='23456789TJQKA',SU='♣♦♥♠',CATHI=['हाई कार्ड','वन पेयर','टू पेयर','थ्री ऑफ़ अ काइंड','स्ट्रेट','फ़्लश','फ़ुल हाउस','फ़ोर ऑफ़ अ काइंड','स्ट्रेट फ़्लश'],CAT=['High card','One pair','Two pair','Three of a kind','Straight','Flush','Full house','Four of a kind','Straight flush'];
 const cd=c=>{let s=c/13|0,r=RK[c%13];return `<span class="cd${s==1||s==2?' r':''}">${r=='T'?10:r}${SU[s]}</span>`},bk='<span class="cd bk">♠♠</span>';
 const RND=a=>a[Math.random()*a.length|0];
 const deckAnim=()=>'<div class="deck">'+[0,1,2,3,4,5,6].map(k=>`<i style="animation-delay:${k*.07}s;top:${k*2}px;animation-direction:${k%2?'alternate-reverse':'alternate'}"></i>`).join('')+'</div>';
@@ -72,7 +110,7 @@ function mkPeer(){hostCode=[...Array(4)].map(()=>'ABCDEFGHJKMNPQRSTUVWXYZ'[Math.
  peer.on('open',()=>tv());peer.on('connection',c=>{conns.push(c);c.on('data',rx);c.on('close',()=>{conns=conns.filter(x=>x!=c)});c.on('open',()=>{pub();room.emit('hands',H)})})}
 // ---------- host (TV) ----------
 let G={ph:'lobby',game:0,pl:[],board:[],pot:0,cur:-1,bet:0,dealer:-1,st:0,msg:'Waiting for players to join…',msgHi:'खिलाड़ियों के जुड़ने का इंतज़ार है…',log:[],rev:null,tk:0},deck=[],H={};
-let pend='',pendHi='',sq=0,vs=[],LANG=(()=>{try{return localStorage.lang||'en'}catch(e){return 'en'}})();const LNAME={en:'English',hi:'हिन्दी',both:'English + हिन्दी'};
+let pend='',pendHi='',sq=0,vs=[],LANG=(()=>{try{return localStorage.lang=='hi'?'hi':'en'}catch(e){return 'en'}})();const LNAME={en:'English',hi:'हिन्दी',both:'English + हिन्दी'};
 function sayT(t,h){h=h||t;let had=!!pend;pend=had?pend+' '+t:t;pendHi=had?pendHi+' '+h:h;G.msg=pend;G.msgHi=pendHi;if(had)G.log[0]=pend;else{G.log.unshift(pend);G.log.length=Math.min(G.log.length,5)}}
 function loadV(){try{vs=speechSynthesis.getVoices()||[]}catch(e){}}
 function pickVoice(){if(!vs.length)loadV();let en=vs.filter(v=>/^en/i.test(v.lang||''));return en.find(v=>/female/i.test(v.name))||en.find(v=>/zira|aria|jenny|michelle|sonia|libby|hazel|susan|samantha|victoria|karen|moira|tessa|fiona|serena|allison|ava|joanna|catherine|google us english|google uk english female/i.test(v.name))||null}
@@ -83,7 +121,7 @@ function speakRaw(en,hi){if(!(voice&&mode=='tv'&&window.speechSynthesis))return;
  if(LANG!='hi')q(en,false);if(LANG!='en'&&!noHi())q(hi||en,true)}
 function speak(){if(!pend)return;let t=pend,h=pendHi;pend=pendHi='';speakRaw(t,h)}
 function setLang(l){LANG=l;try{localStorage.lang=l}catch(e){}loadV();speakRaw(l=='hi'?'Commentary in Hindi.':l=='both'?'Commentary in English and Hindi.':'Commentary in English.','कमेंट्री अब हिन्दी में।');pub()}
-function cycLang(){setLang({en:'hi',hi:'both',both:'en'}[LANG])}
+function cycLang(){setLang(LANG=='hi'?'en':'hi')}
 function msgHtml(g){return g.lang=='hi'?E(g.msgHi||g.msg):g.lang=='both'?E(g.msg)+'<br>'+E(g.msgHi||g.msg):E(g.msg)}
 try{window.speechSynthesis&&(speechSynthesis.onvoiceschanged=()=>{loadV();if(mode=='tv')tv()})}catch(e){}
 const nx=i=>{let n=G.pl.length,c=i;for(let k=0;k<n;k++){c=(c+1)%n;if(!G.pl[c].out)return c}return i};
@@ -105,18 +143,19 @@ function dealHand(){let ps=G.pl.filter(p=>!p.out);if(ps.length<2||G.ph!='shuffle
  if(G.cur<0){pub();room&&room.emit('hands',H);return void setTimeout(()=>G.ph=='play'&&street(),1500)}
  nxtMsg();pub();room&&room.emit('hands',H);armReminder()}
 function newGame(){G.pl.forEach(p=>{p.chips=1000;p.out=false;p.lives=3});G.game=0;G.dealer=-1;startHand()}
-function act(i,t,x){let p=G.pl[i],tc=G.bet-p.bet,mx=p.bet+p.chips;
+const ACT_MS=2650,STREET_MS=3650;
+function later(ms,f){let g=G.game,tk=G.tk;setTimeout(()=>{if(G.ph=='play'&&G.game==g&&G.tk==tk)f()},ms)}
+function act(i,t,x){clearTimeout(RT);let p=G.pl[i],tc=G.bet-p.bet,mx=p.bet+p.chips;
  if(t=='f'){p.folded=true;sayT(`${p.name} folds.`,`${p.name} ने फ़ोल्ड किया।`)}
  else{let to=t=='r'?Math.min(Math.max(x|0,G.bet+20),mx):0;
   if(t=='r'&&to>G.bet){post(i,to-p.bet);G.bet=Math.max(G.bet,p.bet);G.pl.forEach(q=>{if(q!=p&&!q.folded&&!q.allin)q.acted=false});sayT(p.allin?`${p.name} is all in for ${p.bet}.`:`${p.name} raises to ${p.bet}.`,p.allin?`${p.name} ने ${p.bet} के साथ ऑल-इन किया।`:`${p.name} ने रेज़ किया, कुल ${p.bet}।`)}
   else{let c=Math.min(tc,p.chips);post(i,tc);sayT(c?(p.allin?`${p.name} calls ${c} and is all in.`:`${p.name} calls ${c}.`):`${p.name} checks.`,c?(p.allin?`${p.name} ने ${c} कॉल किया और ऑल-इन।`:`${p.name} ने ${c} कॉल किया।`):`${p.name} ने चेक किया।`)}}
- p.acted=true;adv_()}
-function adv_(){let al=G.pl.filter(p=>!p.folded);if(al.length==1)return finish(false);
- if(al.filter(p=>!p.allin).every(p=>p.acted&&p.bet==G.bet))return street();G.cur=nextActor(G.cur);G.tk++;nxtMsg();pub();armReminder()}
+ p.acted=true;G.cur=-1;G.tk++;pub();later(ACT_MS,()=>adv_(i))}
+function adv_(from){let al=G.pl.filter(p=>!p.folded);if(al.length==1)return finish(false);
+ if(al.filter(p=>!p.allin).every(p=>p.acted&&p.bet==G.bet))return street();G.cur=nextActor(from);G.tk++;nxtMsg();pub();armReminder()}
 function street(){G.pl.forEach(p=>{p.bet=0;p.acted=false});G.bet=0;if(G.st==3)return finish(true);
- G.st++;for(let k=G.st==1?3:1;k--;)G.board.push(deck.pop());sayT(['','Flop dealt.','Turn dealt.','River dealt.'][G.st],['','फ़्लॉप खुला।','टर्न खुला।','रिवर खुला।'][G.st]);G.tk++;
- let able=G.pl.filter(p=>!p.folded&&!p.allin);if(able.length<2){G.cur=-1;pub();return void setTimeout(()=>G.ph=='play'&&street(),2500)}
- G.cur=nextActor(G.dealer);nxtMsg();pub();armReminder()}
+ G.st++;for(let k=G.st==1?3:1;k--;)G.board.push(deck.pop());sayT(['','Flop dealt.','Turn dealt.','River dealt.'][G.st],['','फ़्लॉप खुला।','टर्न खुला।','रिवर खुला।'][G.st]);G.cur=-1;G.tk++;pub();
+ later(STREET_MS,()=>{let able=G.pl.filter(p=>!p.folded&&!p.allin);if(able.length<2)return street();G.cur=nextActor(G.dealer);G.tk++;nxtMsg();pub();armReminder()})}
 function finish(sd){clearTimeout(RT);G.ph='show';G.cur=-1;G.tk++;let al=G.pl.filter(p=>!p.folded),won={},top=0;
  if(!sd){al[0].chips+=G.pot;won[al[0].name]=G.pot}
  else{G.rev={};al.forEach(p=>{p.s=best(H[p.id].concat(G.board));top=Math.max(top,p.s);G.rev[p.id]={c:H[p.id],h:CAT[p.s/1e6|0]}});
@@ -136,16 +175,18 @@ async function host(){mode='tv';document.addEventListener&&document.addEventList
   if(!p)why='The table does not know you yet. Reload and join again.';else if(G.ph!='show'&&G.ph!='lobby')why='A hand is already in progress.';else if(!nd||nd.id!=d.id)why='Only '+(nd?nd.name:'the dealer')+' can deal.';else if(G.pl.filter(x=>!x.out).length<2)why='You need at least 2 players.';
   if(why)room.emit('note',{id:d.id,text:why});else startHand()});room.on('newgame',m=>{let d=m.data||{};if(G.ph=='over'&&G.pl.some(x=>x.id==d.id&&!x.out))newGame()});room.on('act',m=>{let d=m.data||{},p=G.pl[G.cur];if(G.ph!='play'||!p||p.id!=d.id||!'fcr'.includes(d.t))return;act(G.cur,d.t,d.x)});
  room.on('life',m=>{let p=G.pl.find(x=>x.id==(m.data||{}).id);if(p&&G.ph=='play'&&G.game>3&&p.lives>0&&p.lt!=G.tk){p.lt=G.tk;p.lives--;pub()}})}
-function tv(){let g=S,h=`<div class="tvh"><b>♠ Party Poker</b><span>Room <b>${hostCode||'…'}</b> · Blinds ${g.blinds||'10/20'} · Game ${g.game||'–'}${g.game&&g.game<=3?' · TRIAL, coach on':''}</span><span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button class="sec" onclick="toggleRk()">📖 Rankings</button><button class="sec" onclick="fs()">${document.fullscreenElement||document.webkitFullscreenElement?'🗗 Exit full screen':'⛶ Full screen'}</button><button class="sec" onclick="cycLang()">🌐 ${LNAME[LANG]}</button><button class="sec" onclick="vt()">${voice?'🔊':'🔇'} Read actions aloud</button></span></div><div class="say">${msgHtml(g)}</div>`;
- if(g.ph=='lobby')h+=`<div class="seat" style="margin:8px 0;text-align:center"><b>🗣️ Commentary language · कमेंट्री की भाषा</b><div class="row">${[['en','English'],['hi','हिन्दी'],['both','English + हिन्दी']].map(([k,n])=>`<button${LANG==k?'':' class="sec"'} onclick="setLang('${k}')">${n}</button>`).join('')}</div><small>You can change this any time from the 🌐 button on top.</small>${LANG!='en'&&noHi()?'<br><small>No Hindi voice found on this device, so Hindi will be shown as text only.</small>':''}</div>`;
- if(g.ph=='lobby')h+=`<div class="join">Open this link on your phone:<br><b>${E(location.href.split('#')[0])}</b><br>Room code: <b style="font-size:2em;letter-spacing:.2em">${hostCode||'…'}</b></div>`;
- if(g.ph=='lobby')h+=`<div class="seat" style="margin:8px 0"><b>📱 Set up your phone before playing</b><ol style="font-size:.85em"><li>Join the same Wi-Fi as this screen.</li><li>Open the link in Safari or Chrome, not inside WhatsApp or another app.</li><li>iPhone: Settings → Display &amp; Brightness → Auto-Lock → Never.<br>Android: Settings → Display → Screen timeout → longest.</li><li>Turn off Low Power Mode (iPhone) or Battery Saver (Android).</li><li>Type your name and the room code shown above, then tap Join.</li><li>Keep the page open and the screen on during the game.</li></ol></div>`;
- h+=`<div class="felt"><div class="ctr">${g.ph=='shuffle'?deckAnim()+'<div class="pot">Shuffling the deck…</div>':`<div class="pot">Pot <b>${g.pot}</b></div><div>${g.board.map(cd).join('')||'&nbsp;'}</div>`}</div>`+g.pl.map((p,i)=>{let n=g.pl.length,a=(90+i*360/n)*Math.PI/180,x=50+42*Math.cos(a),y=50+38*Math.sin(a),r=g.rev&&g.rev[p.id],c=r?r.c.map(cd).join('')+`<br><small>${r.h}</small>`:g.ph=='play'&&!p.folded&&!p.wait&&!p.out?bk+bk:'';
-  return `<div class="seat${g.cur==i&&g.ph=='play'?' turn':''}${p.out||g.ph!='lobby'&&p.folded&&!r?' out':''}" style="left:${x}%;top:${y}%"><b>${g.game&&g.ph!='lobby'?(i==g.dealer?'<span class="bdg">D</span>':'')+(i==g.sb?'<span class="bdg sb">SB</span>':'')+(i==g.bb?'<span class="bdg bb">BB</span>':''):''}${E(p.name)}</b><br>💰 ${p.chips}${p.out?' · OUT':''}${p.bet?' · bet '+p.bet:''}${p.allin?' · ALL-IN':''}${p.folded&&g.ph=='play'&&!p.out&&!p.wait?' · folded':''}<br>${c}</div>`}).join('')+'</div>';
- if(g.ph=='lobby')h+=`<div class="row" style="margin-top:12px"><button onclick="startHand()">Deal the first hand</button></div>`;
- else if(g.ph=='show')h+=`<div class="row" style="margin-top:12px"><button class="sec" onclick="startHand()">Deal next hand (host backup)</button></div>`;
- else if(g.ph=='over')h+=`<div class="row" style="margin-top:12px"><button onclick="newGame()">New game (everyone back to 1000)</button></div>`;
- app.innerHTML=h+(rkOpen?`<div class="ovl" onclick="toggleRk()"><div class="ovp" onclick="event.stopPropagation()"><div class="row"><b style="flex:1;font-size:1.3em">Hand rankings (best to worst)</b><button class="sec" onclick="toggleRk()">✕ Close</button></div>${rankBody()}</div></div>`:'')+'<p><small>Version '+VER+'</small></p>'}
+function tv(){let g=S,lobby=g.ph=='lobby',fsOn=document.fullscreenElement||document.webkitFullscreenElement,
+ top=`<div class="tb"><span class="brand">♠ PARTY POKER</span><span class="meta"><span>Room <b>${hostCode||'…'}</b></span><span>Blinds ${g.blinds||'10/20'}</span>${g.game?`<span>Game ${g.game}${g.game<=3?' · trial':''}</span>`:''}</span><span class="ctl"><span class="tg" onclick="cycLang()" title="Language"><b class="${LANG=='hi'?'':'on'}">EN</b><b class="${LANG=='hi'?'on':''}">हिं</b></span><button class="ib" onclick="toggleRk()" title="Hand rankings">📖</button><button class="ib" onclick="vt()" title="Read aloud">${voice?'🔊':'🔇'}</button><button class="ib" onclick="fs()" title="Full screen">${fsOn?'🗗':'⛶'}</button></span></div>`,
+ ctr=g.ph=='shuffle'?deckAnim()+'<div class="pot">Shuffling…</div>':lobby?`<div class="jn">Join at <b>${E(location.href.split('#')[0].replace(/^https?:\/\//,''))}</b></div><div class="rc">${hostCode||'…'}</div><div class="jn">room code</div>`:`<div class="pot">Pot <b>${g.pot}</b></div><div class="bd">${g.board.map(cd).join('')||'&nbsp;'}</div>`,
+ seats=g.pl.map((p,i)=>{let n=g.pl.length,a=(90+i*360/n)*Math.PI/180,x=50+43*Math.cos(a),y=50+39*Math.sin(a),r=g.rev&&g.rev[p.id],live=g.ph=='play'||g.ph=='show',
+  c=r?r.c.map(cd).join('')+`<div class="hn">${r.h}</div>`:g.ph=='play'&&!p.folded&&!p.wait&&!p.out?bk+bk:'',
+  bd=g.game&&!lobby?(i==g.dealer?'<span class="bdg">D</span>':'')+(i==g.sb?'<span class="bdg sb">SB</span>':'')+(i==g.bb?'<span class="bdg bb">BB</span>':''):'',
+  tag=p.out?'OUT':p.allin&&live?'ALL-IN':(p.folded&&g.ph=='play'&&!p.wait)?'folded':'';
+  return `<div class="st${g.cur==i&&g.ph=='play'?' turn':''}${p.out||(live&&p.folded&&!r)?' out':''}" style="left:${x}%;top:${y}%"><div class="sn">${bd}${E(p.name)}</div><div class="sc">${p.chips}${tag?` <i>${tag}</i>`:''}</div><div class="sk">${c}</div>${p.bet?`<div class="bt">bet ${p.bet}</div>`:''}</div>`}).join(''),
+ chk=lobby?`<div class="chk"><b>Before you play</b> · Join this Wi-Fi · Open in Safari or Chrome · Auto-Lock: Never · Low Power Mode off · Keep the screen on</div>`:'',
+ cap=`<div class="cap${LANG=='hi'?' hi':''}">${msgHtml(g)}</div>`,
+ act=lobby?`<div class="ac"><button class="gh" onclick="startHand()">Deal first hand</button></div>`:g.ph=='show'?`<div class="ac"><button class="gh" onclick="startHand()">Deal next hand</button></div>`:g.ph=='over'?`<div class="ac"><button class="gh" onclick="newGame()">New game</button></div>`:'';
+ app.innerHTML=top+`<div class="tw"><div class="rim"></div><div class="ctr">${ctr}</div>${seats}</div>`+chk+cap+act+(rkOpen?`<div class="ovl" onclick="toggleRk()"><div class="ovp" onclick="event.stopPropagation()"><div class="row"><b style="flex:1;font-size:1.3em">Hand rankings (best to worst)</b><button class="sec" onclick="toggleRk()">✕ Close</button></div>${rankBody()}</div></div>`:'')+`<div class="ver">Version ${VER}</div>`}
 function vt(){voice=!voice;if(voice)speakRaw(G.msg,G.msgHi);tv()}
 // ---------- phone ----------
 function go(t,x){if(!S||sentTk==S.tk)return;sentTk=S.tk;room.emit('act',{id,t,x});ph();setTimeout(()=>{if(S&&sentTk==S.tk){sentTk=-1;nt='The table did not reply. Your buttons are back. Try again.';ph();setTimeout(()=>{nt='';ph()},4000)}},5000)}
@@ -172,7 +213,7 @@ function ph(){if(mode!='phone')return;
     h+=`<div class="coach" style="border-color:var(--bd)"><b>Raise: you choose the amount</b><div style="font-size:1.4em;text-align:center">Raise to <b id="rl">${rv}</b></div><input id="rs" type="range" min="${r1}" max="${mx}" step="10" value="${rv}" oninput="sr(this.value)" style="width:100%"><div class="row"><button class="sec" onclick="sr(${r1})">Min ${r1}</button><button class="sec" onclick="sr(${hp})">½ Pot ${hp}</button><button class="sec" onclick="sr(${pp})">Pot ${pp}</button><button class="sec" onclick="sr(${mx})">All-in ${mx}</button></div><div class="row"><input id="rn" type="number" inputmode="numeric" min="${r1}" max="${mx}" value="${rv}" onchange="sr(this.value)" style="flex:1;margin:3px"><button onclick="go('r',rv)">Raise to <span id="rb">${rv}</span></button></div></div>`}
    if(S.game<=3||usedTk==S.tk){if(!adv||adv.tk!=S.tk)adv={tk:S.tk,h:coach(p)};h+=`<div class="coach">🎓 ${adv.h}${S.game<=3?`<br><small>Trial game ${S.game} of 3: coach is free. Then you get 3 lifelines.</small>`:''}</div>`}
    else h+=p.lives>0?`<div class="row"><button class="sec" onclick="life()">🛟 Use a lifeline (${p.lives} left)</button></div>`:'<p><small>No lifelines left. You’re on your own!</small></p>'}
-  else if(S.ph=='play')h+=turnMe?`<div class="turn mu">Action sent…</div>`:`<div class="turn mu">Waiting for ${E((S.pl[S.cur]||{}).name||'the dealer')}…</div>`;
+  else if(S.ph=='play')h+=turnMe?`<div class="turn mu">Action sent…</div>`:S.cur>=0?`<div class="turn mu">Waiting for ${E((S.pl[S.cur]||{}).name||'the dealer')}…</div>`:'';
   if(p.out&&S.ph!='over')h+='<p class="turn">You’re out of chips. Watch the rest of the game.</p>';
   if(S.ph=='show'){let d=S.pl[S.nd],me=d&&d.id==id&&!p.out;h+=me&&dealKey!=S.ph+':'+S.game?`<div class="row"><button onclick="tap('deal')">🃏 Deal the next hand</button></div>`:me?'':`<div class="turn mu">${E(d?d.name:'')} deals the next hand.</div>`}
   if(S.ph=='over'&&!p.out&&dealKey!=S.ph+':'+S.game)h+=`<div class="row"><button onclick="tap('newgame')">🔄 New game (everyone back to 1000)</button></div>`;
