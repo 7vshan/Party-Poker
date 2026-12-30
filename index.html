@@ -229,3 +229,4 @@ setInterval(()=>{if(joined&&mode=='phone'){if(!link||Date.now()-lastRx>9000){if(
 try{let q=JSON.parse(sessionStorage.pj||'null');if(q&&mode=='phone'){myName=q[0];joined=true;connect(q[1])}}catch(e){}
 if(mode=='tv')host();else ph();
 </script></body></html>
+
